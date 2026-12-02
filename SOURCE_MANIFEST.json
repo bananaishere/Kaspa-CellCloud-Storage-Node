@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "62a0e3a280f913738c372f28e17c21c5b1cd0c7e",
+  "sourceCommit": "dc992210c11ecf0bce41633fe690fae0ab02f63c",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -48,8 +48,8 @@
     },
     {
       "path": "docs/ECONOMICS.md",
-      "bytes": 4447,
-      "sha256": "8a49748f135fc2d2d7b8995e64194540e805dc9c326b1bf990d17541cd504672"
+      "bytes": 4884,
+      "sha256": "71979fe79f5aa0509e2251be19d889d972cf54f89839f06260608acca7330c3f"
     },
     {
       "path": "docs/MAINNET_READINESS.md",
@@ -63,18 +63,18 @@
     },
     {
       "path": "docs/OPERATOR_NODE.md",
-      "bytes": 11538,
-      "sha256": "68d33fea013bf6658a01a53629ebe6e56be59d52cb54faa7dd604070c8427975"
+      "bytes": 11563,
+      "sha256": "93957a32b25200dc083a96dcd6676fb0782c8008388e1b79e15908866d70fc1b"
     },
     {
       "path": "docs/PAYOUTS.md",
-      "bytes": 2269,
-      "sha256": "4821c03843ec7b28c6e4000fca879e651932914512801d85b0d31190d5196e76"
+      "bytes": 2408,
+      "sha256": "c8aa8e85d75bce6ab1732c709b3dbf52410a9ddde03de6579177e3ad4c9e8328"
     },
     {
       "path": "docs/POR_MONITOR.md",
       "bytes": 2831,
-      "sha256": "92ceeb0585e7404d47197ca4e84e87d5cc592099aa610229e8bd54437894fcdf"
+      "sha256": "2039627b0d488995ca3580ae70c170b9dc7b9dcf1cf3948cd3fb396d58060d7e"
     },
     {
       "path": "docs/POR.md",
@@ -83,8 +83,8 @@
     },
     {
       "path": "docs/PUBLIC_TESTNET.md",
-      "bytes": 22553,
-      "sha256": "45c117fbb9413efe2260d1fb17af896d54e0bcfe4108eab605fdf0f3005558d4"
+      "bytes": 23786,
+      "sha256": "a085407cefe6ab9dcf4a279526ebe613747dc6e6c243d0eb1316fbb78d1cfd64"
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
@@ -98,8 +98,8 @@
     },
     {
       "path": "docs/REWARDS.md",
-      "bytes": 2933,
-      "sha256": "69590037e565d991107ae834d3aa52b9eedaac0d23e260aed1d13ef71e6ec9ff"
+      "bytes": 3008,
+      "sha256": "fabaf7bbb43ee7e95900cb52c3add27de624a2105eb1869420a0f274d12553c8"
     },
     {
       "path": "docs/ROUND_CYCLE.md",
@@ -113,8 +113,8 @@
     },
     {
       "path": "docs/START_HERE.pt.md",
-      "bytes": 11170,
-      "sha256": "016b336cf8fade76aa8724d7cd002caced4a7a3e93d0138cd03e2a36df4d634b"
+      "bytes": 11642,
+      "sha256": "91ec910eef063b15d37dba08d1b36937e499d32a8851d62e5be7717aa5b0a764"
     },
     {
       "path": "lab/kaspa/payment.mjs",
@@ -358,8 +358,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 6845,
-      "sha256": "b1af2f110c0b96b78264d1040bce7c7d76202396fd567950ca9edc45fae89be3"
+      "bytes": 8356,
+      "sha256": "c433337827086f8d8eed376390358c3273f0424f60214ce44f712d79d481a176"
     },
     {
       "path": "scripts/mail-directory.mjs",
@@ -588,8 +588,8 @@
     },
     {
       "path": "windows/NodeWindow.cs",
-      "bytes": 70689,
-      "sha256": "bbb94cc11c77244a37eef79d2be1aa417e7adca8a6ad104698cdab4617652d2e"
+      "bytes": 70801,
+      "sha256": "3a982fa9fca023f7ec2626c3c8a1951d0055106b27f4aeec337ae534aee765d4"
     },
     {
       "path": "windows/normalize-pe.mjs",
@@ -608,8 +608,8 @@
     },
     {
       "path": "windows/README.md",
-      "bytes": 4261,
-      "sha256": "d29f95870633ee68a7138a23fe304b506a56980b050e0a0ecbe3361931d18c67"
+      "bytes": 4452,
+      "sha256": "112589de42cde9ec2379e6e7cf88074de6860da18d7580f248300700a924aa03"
     },
     {
       "path": "windows/smoke.mjs",
