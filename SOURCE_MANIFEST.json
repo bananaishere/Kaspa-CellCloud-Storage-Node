@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "dc992210c11ecf0bce41633fe690fae0ab02f63c",
+  "sourceCommit": "d707defa8caab159a6d4efece681702240a64572",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -164,7 +164,7 @@
     {
       "path": "package.json",
       "bytes": 1641,
-      "sha256": "22d451dc3ba95818db091f9ed1f78111d0cc28ca6d1d5b020fa740a3f5b247cc"
+      "sha256": "ad244e6879e9194572d967226b390f3913488a557238307ce37f082ec7ceb06a"
     },
     {
       "path": "payouts/README.md",
@@ -263,8 +263,8 @@
     },
     {
       "path": "pnpm-lock.yaml",
-      "bytes": 58997,
-      "sha256": "1c485a47b6a48552f047f31c9c236b7eadf72f77f3074abf39deb4f3f32a87f0"
+      "bytes": 26382,
+      "sha256": "3d0d63bd5345693e3e0c0fef6c62bb44ea9c31b1f5a502ccdc6b7583ab2ae06e"
     },
     {
       "path": "protocol/cell-placement.js",
