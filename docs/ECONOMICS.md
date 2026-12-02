@@ -91,17 +91,23 @@ The platform treasury is
 This is how operators gain confidence before mainnet. It does not create a
 contractual right, a fixed rate or a guarantee that a round will happen.
 
-## First round
+## Published rounds
 
 On 2 December 2026 the first Testnet-10 round paid **100 tKAS** to the Banana
-node after two PoR proofs:
+node after two PoR proofs. That round used the old test pool `qzqcp…` and is kept
+as a historical record: [rounds/banana-2026-12](../rounds/banana-2026-12/README.md).
 
-- transaction `3265f350efb1bf13679d951831f1926d3d9a815c0b971264a4c25e500bb2d433`;
-- report: `ok: true`, `paidSompi: 10000000000`;
-- public record: [rounds/banana-2026-12](../rounds/banana-2026-12/README.md).
+The second round paid another **100 tKAS** from the current pool:
 
-The round used `qzqcp…` as the funding pool. The app's default Testnet-10 pool
-remains `qzjc…` until the migration with legacy-record compatibility is done.
+- pool: `kaspatest:qq33w2hqc6te7t90vry9n2l4lylz8ktpp96tvn806hqccxjusgnzzdp9l4z38`;
+- transaction `64758ba97aa64a786e15528e9ff65765262440ad20bb8fcfa8afda6610c130fe`;
+- report: `ok: true`, `paidSompi: 10000000000`, `sourceFromPool: true`;
+- public record: [rounds/banana-2026-12-newpool](../rounds/banana-2026-12-newpool/README.md).
+
+The old pools `qzjc…` and `qzqcp…` are historical and abandoned. New payments must
+use the current pool and the 90/10 split. Distribution verification checks the
+amount, the signed payout address and that each payout transaction has an input
+from the pool.
 
 ## Mainnet
 

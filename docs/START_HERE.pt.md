@@ -15,6 +15,14 @@
 
 No Windows x64, usa o [instalador da Testnet-10](https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node/releases/download/windows-testnet.31/CellCloud-Node-Testnet-0.2.0-testnet.31-Windows-x64.exe).
 
+O programa abre com tema escuro; o botão **Tema claro** no cabeçalho alterna e
+guarda a escolha. **Configuração**, **Controlo** e **Publicações** são cartões
+expansíveis, e o **Como funciona** está na barra lateral direita.
+
+Para receber uma ronda, assina um endereço de payout com `node peer/payout.mjs`,
+mantém o nó online e responde às provas PoR. As rondas são manuais e não há
+rendimento garantido. Ver [Pagamentos](PAYOUTS.md) e [Ronda](ROUND.md).
+
 Para atualizar, fecha o programa e instala a nova versão sobre a anterior. Volta a usar a mesma pasta de dados e a mesma configuração para preservar a identidade pública. Com a opção **Aceitar uploads da comunidade por carteira**, o nó atualizado pode receber células de deploys repartidos. A CellCloud coordena esses envios quando encontra pelo menos dois nós compatíveis.
 Inclui Node.js e Caddy. Se preferires não usar o instalador, o percurso
 **Instalar por terminal** abaixo cobre Windows, Linux e macOS.

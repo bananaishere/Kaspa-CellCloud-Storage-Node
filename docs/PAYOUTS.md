@@ -76,6 +76,8 @@ node peer/round.mjs mark-paid \
 - Never ask for or send a seed phrase or private key.
 - The address is public on-chain; use a dedicated testnet wallet.
 - A signed attestation is not a promise of payment, a rate or retention.
+- A payout also needs valid PoR proofs inside the policy window and a stable
+  public endpoint; an online node without proofs is not paid.
 - If an address changes, the operator signs a new attestation; do not edit JSON
   by hand.
 - A policy may require a minimum balance per address; it is a cost signal, not

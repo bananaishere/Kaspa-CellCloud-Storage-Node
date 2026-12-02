@@ -40,15 +40,16 @@ node peer/rewards.mjs --evidence por.json --pool 100000000 --window-hours 24
 The planner never signs or broadcasts a transaction. It has no access to a wallet.
 It can also read a monitor ledger directly (`--ledger por-ledger.jsonl`) and apply
 a published policy (`--policy rewards-policy.json`). See
-[REWARDS_POLICY.md](REWARDS_POLICY.md). A real payout still needs a distributor
-with published rules and balances, or an escrow/covenant that this pilot does not
-have.
+[REWARDS_POLICY.md](REWARDS_POLICY.md). A payout still needs a human distributor
+with published rules and balances; the pilot has paid two rounds, but there is no
+escrow or covenant.
 
 ## What is still missing
 
-- Continuous Proof of Retrievability with random sampling and challenge schedules.
+- Continuous 24/7 PoR coverage and independent challenge schedules; sampled PoR
+  and a scheduled monitor already exist.
 - An escrow or covenant that releases KAS only against valid proofs.
-- A published reward formula, dispute window and appeal process.
+- A formal dispute window and appeal process; the policy and round process are public.
 - Sybil resistance, so one machine cannot claim many node identities.
 - Privacy for the deployer and operator before any reward is attached to an IP.
 

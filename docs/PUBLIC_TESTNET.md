@@ -70,8 +70,9 @@ guarantee. Mainnet remains disabled.
 The public app is **https://kaspacell.cloud/#nodes**. Operators run their
 own CellCloud storage processes. The app creator may also run a public node;
 each operator remains independent and is verified separately.
-Mainnet uploads and payments remain disabled. Operation is voluntary; automated
-operator rewards are not implemented.
+Mainnet uploads and payments remain disabled. Operation is voluntary. Rounds can
+pay nodes with valid sampled PoR and a signed payout, but there is no automatic
+reward and no guarantee that a round happens.
 
 ## 1. Install the node
 
@@ -312,7 +313,25 @@ for a node holding the whole publication and partial for a placement node.
 
 The proof is a dated observation; it does not guarantee future availability or
 pay the operator automatically. Keep the disk healthy and the node online so the
-app can renew the proof.
+monitor can renew the proof.
+
+## Rewards and eligibility
+
+The pool pays in rounds, not per upload. To be eligible for a Testnet-10 round a
+node needs:
+
+1. valid sampled PoR proofs inside the published policy window;
+2. a public payout address signed by the node key, submitted as
+   `payouts/<nodeId>.json`;
+3. a stable public endpoint that the monitor can reach.
+
+A round prepares `plan.json`, `payouts.csv` and a distribution manifest. A human
+distributor sends the KAS and fills each `txId`. The verification report checks
+the amount, the signed address and that the payout transaction has an input from
+the pool. There is no automatic reward, no escrow and no guaranteed income.
+`trycloudflare.com` quick tunnels are not stable enough for a paid round; use a
+named tunnel or a DNS hostname. See [PAYOUTS.md](PAYOUTS.md),
+[ROUND.md](ROUND.md) and [ROUND_CYCLE.md](ROUND_CYCLE.md).
 
 ## Protection and acceptable use
 
@@ -332,9 +351,11 @@ This blocks new uploads; it does not delete existing data. The operator sees
 public files, metadata, the authorising wallet, IP addresses and request times.
 A Vault exposes only its encrypted blob, size and wallet to the node.
 
-There is no automatic payment to operators, guaranteed retention or Proof of
-Retrievability. Define an acceptable-use policy, respond to reports and keep the
-upload token private. To remove one publication, stop the node and run:
+There is no automatic payment to operators, guaranteed retention or permanent
+availability. Sampled PoR and scheduled rounds exist, but a node without proofs,
+a signed payout address or a reachable endpoint is not paid. Define an
+acceptable-use policy, respond to reports and keep the upload token private. To
+remove one publication, stop the node and run:
 
 ```sh
 node bin/cellcloud-node.mjs remove --config cellcloud-node.json --manifest <ROOT_MANIFEST_ID>
@@ -365,9 +386,11 @@ not become a CellCloud storage node automatically.
 
 ### Will I earn KAS for starting it?
 
-Automated operator rewards are not implemented. This is voluntary Testnet testing.
-Do not join on the assumption of income or promise permanent storage. See
-[Retention evidence and rewards](REWARDS.md) for what exists today.
+Not automatically. Testnet rounds can pay a node that has valid sampled PoR
+proofs and a signed payout address, but there is no fixed rate, no guarantee that
+a round happens and no automatic transfer. This is voluntary Testnet testing; do
+not join on the assumption of income or promise permanent storage. See
+[Retention evidence and rewards](REWARDS.md) and [Payments](PAYOUTS.md).
 
 ### Why do I still see zero nodes?
 

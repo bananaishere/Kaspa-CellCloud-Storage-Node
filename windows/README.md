@@ -4,9 +4,12 @@ Use the x64 installer to run a fresh node in your Windows account. Node.js and
 Caddy are included. The interface follows your Windows language (Portuguese or
 English). Each mode has a separate storage directory and node identity. Existing
 command-line nodes and community registrations are independent of this installer.
-The right-hand guide has **Português** and **English** tabs. Open
-**Step-by-step guide** for the public, private and mail walkthroughs.
-The same guide is
+
+The window has a dark theme by default and a **light theme** toggle in the header;
+the choice is stored for the current Windows user. Settings, control and
+publications are expandable cards. The right-hand **How it works** panel has eight
+steps, from installation to payouts and safety, plus the **Step-by-step guide**
+button. The same guide is
 [available in Portuguese](../docs/START_HERE.pt.md).
 
 If you already run a node, use the **Existing node** tab or the

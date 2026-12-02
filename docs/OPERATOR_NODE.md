@@ -176,8 +176,8 @@ aceitável, responder a denúncias e manter o token privado.
 
 O nó vê o conteúdo público, os metadados e a carteira que autoriza o upload, além
 do IP e dos horários da ligação. Num Cofre, vê o blob cifrado e o tamanho, não a
-palavra-passe. Não há pagamento automático aos operadores, retenção garantida ou
-Proof of Retrievability.
+palavra-passe. Não há pagamento automático aos operadores nem retenção garantida;
+existe PoR por amostragem e um monitor agendado.
 
 - Política de uso: <https://github.com/bananaishere/kaspacellcloud/blob/main/docs/ACCEPTABLE_USE.md>
 - Modelo de segurança: <https://github.com/bananaishere/kaspacellcloud/blob/main/docs/SECURITY_MODEL.md>

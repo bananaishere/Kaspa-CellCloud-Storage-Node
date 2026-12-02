@@ -28,7 +28,8 @@ attestation and the transaction ID.
 ## Limits
 
 - tKAS has no monetary value.
-- This round used `qzqcp…` as the funding pool. The app's default Testnet-10 pool
-  remains `qzjc…` until the migration with legacy-record compatibility is done.
+- **Historical round.** It used the old pool `qzqcp…`, which is abandoned. The
+  current pool is `kaspatest:qq33w2hqc6te7t90vry9n2l4lylz8ktpp96tvn806hqccxjusgnzzdp9l4z38`
+  and the second round is in `rounds/banana-2026-12-newpool`.
 - The distributor is custodial; a round can be delayed or refused.
 - 100 tKAS is a pilot amount, not a rate or a promise of future rounds.

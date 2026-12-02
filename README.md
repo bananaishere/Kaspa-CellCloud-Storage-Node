@@ -89,19 +89,50 @@ contains private identity, grants and signed receipts: keep it private, encrypte
 outside this repository. Never run a restored copy alongside its original as
 if they had separate identities.
 
+## Pilot status (December 2026)
+
+CellCloud is running a **Testnet-10 pilot**. Mainnet storage and payments remain
+disabled.
+
+Working today:
+
+- 128 KiB cell storage, Merkle verification, Reed–Solomon 10/30 reconstruction.
+- Signed node identity, public wallet uploads, private nodes and pinned replication.
+- Sampled Proof of Retrievability, a scheduled monitor and a JSONL proof ledger.
+- Public 90/10 split: 90% storage pool, 10% platform treasury.
+- Published rounds with signed payout addresses and manual KAS sends.
+- Distribution verification against the Testnet-10 indexer, including **source of
+  funds**: each payout must have an input from the storage pool.
+- Windows app with dark and light themes, accordion help and a scheduled round cycle.
+
+Current limits:
+
+- One node (Banana) has a signed payout attestation and paid rounds.
+- A second community node is online but is not yet eligible: it needs a signed
+  payout attestation, a stable endpoint and PoR proofs.
+- Payouts are custodial and manual. There is no escrow, no covenant and no
+  guaranteed retention or income.
+- The network is not Sybil-resistant and has not had an independent security audit.
+
+To operate a node, install the current Windows or CLI release, keep it online,
+and follow [PUBLIC_TESTNET.md](docs/PUBLIC_TESTNET.md). To receive a round
+payment, sign a payout address with [PAYOUTS.md](docs/PAYOUTS.md).
+
 ## What is implemented
 
 - Disk storage of 128 KiB cells, Merkle checks, RS 10/30 reconstruction and quotas.
 - Signed node identity, authenticated operator uploads and pinned peer replication.
 - Independent Testnet payment verification and author-signed CREATE/UPDATE/ROLLBACK.
 - Persistent receipts, restart recovery, fork rejection and private backups.
+- Sampled PoR receipts, scheduled monitoring, reward plans, public distributions
+  and source-of-funds verification.
 
 Mainnet uploads/payments remain disabled. Testnet support is not proof of a
 production-ready public network. Kaspa RPC nodes/miners do not automatically
 store CellCloud cells. Files are stored by CellCloud operators, not inside Kaspa
-L1 blocks. Sending a payment to the configured pool does not automatically pay
-operators. Operator remuneration, retention contracts and a
-complete Proof of Retrievability incentive protocol are not provided here.
+L1 blocks. A payment to the pool does not pay a node automatically: rounds
+require verified PoR proofs and a signed payout address, and a round can be
+delayed or refused. There is no guaranteed retention or income.
 
 ## Provenance and release status
 
