@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "3fa016ac2d62a47b19ba68b28d9777612534afb6",
+  "sourceCommit": "432ad49c0a649fda2a1d7952b2eb0fae50df18fa",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -83,8 +83,8 @@
     },
     {
       "path": "docs/ORBIT.md",
-      "bytes": 6849,
-      "sha256": "55ca33520f70a7ca7b683c85853b254b3e0af58a2d417a036f802c48a8d2d3a4"
+      "bytes": 7379,
+      "sha256": "5a68437964ac1b53aac197edfe76ec209a2e5ec3b3b5a1abd07edd440c42d7e1"
     },
     {
       "path": "docs/PAYOUTS.md",
@@ -233,8 +233,8 @@
     },
     {
       "path": "peer/orbit-store.mjs",
-      "bytes": 16702,
-      "sha256": "45a9cfb0b502b2ed781ec57cd622a26a056a4e6ed5edeac787a181b83abde6bd"
+      "bytes": 18420,
+      "sha256": "a8b06846b83f598ba6eec318ee59412077db9a2d981035cd2868972f37303273"
     },
     {
       "path": "peer/payout.mjs",
@@ -278,8 +278,8 @@
     },
     {
       "path": "peer/server.mjs",
-      "bytes": 16822,
-      "sha256": "346f2e09f64cb80534c0fbe78354e204452a7323c1ffc1eb9e75b3db79512201"
+      "bytes": 16957,
+      "sha256": "a9c2451067a0999903f4684710344aa41017f674a74a9502a1ae60a34c1fd03f"
     },
     {
       "path": "peer/store.mjs",
@@ -313,8 +313,8 @@
     },
     {
       "path": "protocol/kaspa-client.js",
-      "bytes": 10369,
-      "sha256": "7302fb6127975904c4846cfc46eb12592771dfe3089df7bb2e280ec511d8a21e"
+      "bytes": 11474,
+      "sha256": "6fbb03f2c212458ee8856e646e5d6a009e26ef5c1eff6a00ce947ac6e5e4f32d"
     },
     {
       "path": "protocol/manifest.js",
@@ -333,13 +333,13 @@
     },
     {
       "path": "protocol/orbit.js",
-      "bytes": 5681,
-      "sha256": "1e0320aa369000428defa84cfeebfb814abffd794ed6e1d0d673d25c4bda19e0"
+      "bytes": 5809,
+      "sha256": "a940250f4dcf020993a8bb03388fcbe3a3d7eeb125a76b0c449276260345b45b"
     },
     {
       "path": "protocol/payment-engine.js",
-      "bytes": 7775,
-      "sha256": "bfb46a384e403bc3cfe69f226b47d08f243dcc2e47f41204ed53188f24059dc0"
+      "bytes": 14047,
+      "sha256": "85608434897d005d287b3e850ef82a9af24d03ec86f2b67b16ddd2c93cfeabb1"
     },
     {
       "path": "protocol/payout-address.js",
@@ -508,8 +508,8 @@
     },
     {
       "path": "src/wallet-verifier.js",
-      "bytes": 6330,
-      "sha256": "d6fcb76c373383bfee01f0491d4f4902f8b9754978c4ec7710f727efe8246390"
+      "bytes": 9157,
+      "sha256": "1dee44191d38e6452f489772947f8eeddcbffad63bd324c427b5efac9420494c"
     },
     {
       "path": "src/wallets.js",
@@ -527,9 +527,14 @@
       "sha256": "815c95aaa7530688bee094766088cfedf61500bcf70856f2846939a0fa1f3d7f"
     },
     {
+      "path": "test/orbit-payment.test.mjs",
+      "bytes": 2799,
+      "sha256": "eda7796f56e8cc43250ddc829ce533e4e64e26b42e8e03b972b60b4054ece7c9"
+    },
+    {
       "path": "test/orbit.test.mjs",
-      "bytes": 6573,
-      "sha256": "2a26e3a36bd9e33a890c36ef39bb965e061c5024beb071ebc7e59c02a079e41b"
+      "bytes": 7861,
+      "sha256": "5c69d88aad671c7f61cc88a26c9af25b1e875f0cd4a13dd800451bf170f157ff"
     },
     {
       "path": "test/peer-backup.test.mjs",
