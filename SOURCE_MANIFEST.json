@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "47c64d0174dcf55c4648f21d78382f108b924b35",
+  "sourceCommit": "9e3b51dc89b3dfd74d3d611ba103c0f29e582ab0",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -83,8 +83,8 @@
     },
     {
       "path": "docs/ORBIT.md",
-      "bytes": 7379,
-      "sha256": "5a68437964ac1b53aac197edfe76ec209a2e5ec3b3b5a1abd07edd440c42d7e1"
+      "bytes": 7752,
+      "sha256": "24fe36b31d9bb70f41cb7f972378d514956b86cedb35fb6302a33ad594e0ba58"
     },
     {
       "path": "docs/PAYOUTS.md",
@@ -198,8 +198,8 @@
     },
     {
       "path": "peer/backup.mjs",
-      "bytes": 6087,
-      "sha256": "610996d558a2e722147f2ffc5f04964fd34d7af1a335a81702402515f1865d61"
+      "bytes": 6708,
+      "sha256": "ffe3a0db3ee12fd1dd60fcebec539317677038c97e17322c6152cb53fdf79343"
     },
     {
       "path": "peer/cli.mjs",
@@ -525,6 +525,11 @@
       "path": "test/operator-node.test.mjs",
       "bytes": 8450,
       "sha256": "815c95aaa7530688bee094766088cfedf61500bcf70856f2846939a0fa1f3d7f"
+    },
+    {
+      "path": "test/orbit-backup.test.mjs",
+      "bytes": 2702,
+      "sha256": "f27ff6aec5168982352a35fa2816c5dbc14a897dbdd10e52ac12832f7198be7a"
     },
     {
       "path": "test/orbit-payment.test.mjs",
