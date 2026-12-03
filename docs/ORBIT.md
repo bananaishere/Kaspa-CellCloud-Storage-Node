@@ -187,6 +187,14 @@ A record file contains:
 There is no plaintext, no key and no seed on the node. Backups include only the
 ciphertext and metadata.
 
+## Backup and restore
+
+`node bin/cellcloud-node.mjs backup SOURCE NEW_DESTINATION` includes Orbit
+project files, user indexes and encrypted records. `restore` validates the
+project files and reports the number of Orbit projects, users, records and
+bytes. The restored ciphertext still needs the original user wallet to
+decrypt; the backup does not contain a recovery key.
+
 ## Limits
 
 - 64 KiB per record.

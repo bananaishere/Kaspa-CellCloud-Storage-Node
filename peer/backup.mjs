@@ -12,13 +12,15 @@ import {verifyHeadChain} from '../protocol/heads.js';
 import {DirectKaspaClient} from '../protocol/kaspa-client.js';
 import {sdk} from '../lab/kaspa/payment.mjs';
 import {verifyPaymentReview} from '../src/wallet-verifier.js';
+import {OrbitStore} from './orbit-store.mjs';
 
 const network='testnet-10';
 function layout(manifest){
  const names=new Set(manifest.files.map(f=>f.path));
  if(!names.has('identity.private.json')||!names.has('upload-token.private.json'))throw Error('PEER_BACKUP_IDENTITY_REQUIRED');
  const allowed=/^testnet-10\/(?:cells\/[a-f0-9]{64}|(?:jobs|heads|head-conflicts)\/[a-f0-9]{64}\.json)$/;
- for(const name of names)if(!['identity.private.json','upload-token.private.json','recovery.private.json'].includes(name)&&!allowed.test(name))throw Error('UNEXPECTED_PEER_BACKUP_ENTRY');
+ const orbit=/^testnet-10\/orbit\/projects\/[a-f0-9]{32}\.json$|^testnet-10\/orbit\/projects\/[a-f0-9]{32}\/(?:users\/[a-f0-9]{64}\.json|records\/[a-f0-9]{64}\/[a-z0-9][a-z0-9_-]{0,31}\/[A-Za-z0-9_-]{1,64}\.json)$/;
+ for(const name of names)if(!['identity.private.json','upload-token.private.json','recovery.private.json'].includes(name)&&!allowed.test(name)&&!orbit.test(name))throw Error('UNEXPECTED_PEER_BACKUP_ENTRY');
 }
 export async function createPeerBackup(source,destination){
  const manifest=await createBackup(source,destination,{exclude:[network+'/node.lock']});
@@ -37,6 +39,9 @@ export async function inspectPeerRestore(directory){
  const store=await new PeerStore({directory:root,network,quotaBytes:8*1024**3,rpc}).init();
  try{
   if(store.nodeId!==expectedNodeId||!store.recoveryReadOnly)throw Error('RECOVERY_GUARD_REQUIRED');
+  const orbit=await new OrbitStore(store).init();
+  let orbitUsers=0,orbitRecords=0,orbitBytes=0;
+  for(const project of orbit.projects.values()){orbitUsers+=project.stats.users;orbitRecords+=project.stats.records;orbitBytes+=project.stats.bytes;}
   let cells=0,files=0,receipts=0,pending=0,staged=0,distributed=false;const histories=[];
   for(const digest of await fs.readdir(store.base('cells'))){const bytes=await fs.readFile(store.base('cells',digest));if(bytes.length!==CELL||hash(bytes)!==digest)throw Error('STORED_CELL_CORRUPTED');cells++;}
   for(const job of store.jobs.values()){
@@ -60,7 +65,7 @@ export async function inspectPeerRestore(directory){
    }
   }
   for(const [root,records] of store.heads.chains){const head=verifyHeadChain(records);histories.push({root,revision:head.revision,manifestId:head.manifestId,author:head.author_pubkey,operation:head.operation,conflict:store.heads.conflicts.has(root)});}
-  return {nodeId:store.nodeId,network,cells,files,receipts,pending,staged,histories,conflicts:store.heads.conflicts.size,identityPreserved:true,reconstruction:distributed?'10 verified local positions':'10 parity positions (20–29)',paymentSubmissionEnabled:false,blockchainConnections:0,currentNetworkConfirmationChecked:false};
+  return {nodeId:store.nodeId,network,cells,files,receipts,pending,staged,histories,conflicts:store.heads.conflicts.size,identityPreserved:true,reconstruction:distributed?'10 verified local positions':'10 parity positions (20–29)',paymentSubmissionEnabled:false,blockchainConnections:0,currentNetworkConfirmationChecked:false,orbit:{projects:orbit.projects.size,users:orbitUsers,records:orbitRecords,bytes:orbitBytes}};
  }finally{store.close();await rpc.close();}
 }
 export async function restorePeerBackup(source,destination){
