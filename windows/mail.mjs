@@ -1,6 +1,7 @@
 import {createServer,get} from 'node:http';
 import {randomUUID} from 'node:crypto';
 import {once} from 'node:events';
+import {copyFile,mkdir,readFile} from 'node:fs/promises';
 import path from 'node:path';
 
 const cloudflareOrigin='https://kasmail.ramalholab.workers.dev';
@@ -15,12 +16,35 @@ export function mailSettings({isPublic,mailEnabled,mailPort,port,hostname,name},
   applicationOrigin:cloudflareOrigin,publicUrl:`https://${hostname}${prefix}`};
 }
 
+async function relayOrigins(file){
+ try{
+  const store=JSON.parse(await readFile(file,'utf8'));
+  return Object.values(store.certificates||{}).map(certificate=>certificate?.data?.origin).filter(origin=>typeof origin==='string');
+ }catch{return null;}
+}
+
+// The Cloudflare k@sMail frontend used its own store while the legacy Vercel
+// frontend was still supported. Removing that path must not orphan the
+// current-origin mailboxes on an existing node.
+export async function migrateLegacyMailStore(state,applicationOrigin){
+ const target=path.join(state,'mail-storage','mail-relay-v1.json');
+ const legacy=path.join(state,'mail-storage-cloudflare','mail-relay-v1.json');
+ const legacyOrigins=await relayOrigins(legacy);
+ if(!legacyOrigins?.length)return false;
+ const targetOrigins=await relayOrigins(target);
+ if(targetOrigins?.includes(applicationOrigin))return false;
+ await mkdir(path.dirname(target),{recursive:true});
+ await copyFile(legacy,target);
+ return true;
+}
+
 async function service(config,state){
  const {createPublicMailNode}=await import('../mail-kit/server/public-mail-node.mjs');
  return createPublicMailNode({config,configDirectory:state});
 }
 
 export async function startMail(config,state){
+ await migrateLegacyMailStore(state,config.applicationOrigin);
  const {handler}=await service(config,state);
  const server=createServer(handler);
  server.requestTimeout=15000;
@@ -32,6 +56,7 @@ export async function startMail(config,state){
 
 export async function checkMail(config,state,{local=false}={}){
  const origin=config.applicationOrigin;
+ await migrateLegacyMailStore(state,origin);
  const {profile}=await service(config,state);
  const {verifyNodeSignature}=await import('../mail-kit/src/node-protocol.mjs');
  const nonce=randomUUID();

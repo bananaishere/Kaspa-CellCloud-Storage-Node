@@ -103,8 +103,8 @@
     },
     {
       "path": "docs/PUBLIC_TESTNET.md",
-      "bytes": 23786,
-      "sha256": "366734b922fdb470939128771641417eb1fc8cd4b2905791bbcca2d6c9f4448e"
+      "bytes": 24132,
+      "sha256": "354e3608b248965c06e82fde55806a9f60f2ee3ced6a3c1da3d0f3cf179cf127"
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
@@ -638,8 +638,8 @@
     },
     {
       "path": "windows/README.md",
-      "bytes": 4452,
-      "sha256": "112589de42cde9ec2379e6e7cf88074de6860da18d7580f248300700a924aa03"
+      "bytes": 4645,
+      "sha256": "4243280c8efa43211d18a6e42dfa66b9e93fc80d00bcf01b87fc45ed4e962889"
     },
     {
       "path": "windows/app.manifest",
@@ -663,8 +663,8 @@
     },
     {
       "path": "windows/mail.mjs",
-      "bytes": 3090,
-      "sha256": "f693b4344f450b73be1859b6a8cf70897dfdd3d3de15b508809a5cf1f8909078"
+      "bytes": 4229,
+      "sha256": "ab13458269ebe468f5b3a2afd8f34199334fe843038554c9f9687c1ed0fe0024"
     },
     {
       "path": "windows/normalize-pe.mjs",

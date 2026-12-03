@@ -80,10 +80,13 @@ With a public node stopped, select **Accept k@sMail** and choose a different
 local port from the file node. Start and select **Check k@sMail**, then
 **Open mail registration**. The program configures `/kasmail/v1/` on the
 existing HTTPS hostname and creates a separate mail identity and data
-folder. The option serves the current k@sMail app on Cloudflare and keeps
-existing mailboxes on their original identity and storage. The check and
-registration buttons refer to the current k@sMail app. The pilot still needs
-to approve that profile for delivery.
+folder. The option serves the current k@sMail app on Cloudflare. On startup,
+a node that still has the old `mail-storage-cloudflare` folder copies its
+current-origin mailbox data into `mail-storage` when the active folder has no
+mailbox for the current app origin. Existing certificates, envelopes and
+receipts are preserved. The check and registration buttons refer to the
+current k@sMail app. The pilot still needs to approve that profile for
+delivery.
 
 The test installer is unsigned. Keep local data, private configuration and
 keys out of the release.

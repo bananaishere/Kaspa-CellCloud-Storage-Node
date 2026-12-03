@@ -250,8 +250,15 @@ The mail service can run on the same machine as the file node. Open the
 operator instructions to start the service at a public HTTPS endpoint ending in
 `/kasmail/v1/`. Submit its separate public profile in an open GitHub issue
 titled `[Testnet mail] Your node name`, with the profile in one fenced
-`json` block. The Testnet-10 pilot currently uses the verified Kakaroto mail
-node. A new mail registration makes the profile available for verification.
+`json` block. The operator directory lists the currently verified Testnet-10
+mail nodes. A new mail registration makes the profile available for
+verification.
+
+When upgrading from a build that also served the legacy Vercel frontend, keep
+the current-origin mailboxes by copying `mail-storage-cloudflare` into the
+active `mail-storage` folder when the active folder has no mailbox for the
+current k@sMail origin. The Windows assistant does this automatically on
+startup and preserves the old folder.
 
 #### Roadmap: mail delivery across independent operators
 
