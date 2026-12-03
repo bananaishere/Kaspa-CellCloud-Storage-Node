@@ -8,6 +8,7 @@ import {PROTOCOL,sameNetwork} from '../protocol/network.js';
 import {readOnlyViewerOrigin} from '../viewer/policy.js';
 import {REPLICA_ORIGIN,verifyReplicaAuth} from '../protocol/replicas.js';
 import {ReplicaData} from './replica-data.mjs';
+import {OrbitStore} from './orbit-store.mjs';
 import {randomBytes} from 'node:crypto';
 import {canonicalJson} from '../protocol/integrity.js';
 import {verifyUploadChallenge,verifyUploadSignature,uploadAdmissionMessage} from '../protocol/upload-admission.js';
@@ -33,11 +34,12 @@ publicErrors.add('POR_RECEIPT_EXPIRED');
 publicErrors.add('POR_RATE_LIMIT');
 publicErrors.add('POR_PARTIAL_STORAGE');
 for(const code of ['INVALID_CELL_PLACEMENT','CELL_PLACEMENT_UNAVAILABLE','CELL_PLACEMENT_CHANGED','CELL_ASSIGNED_TO_ANOTHER_NODE','PLACEMENT_RECEIPTS_REQUIRED','INVALID_PLACEMENT_RECEIPT','PLACEMENT_COORDINATOR_REQUIRED','INVALID_PLACEMENT_HEAD','REPLICA_PARTIAL_STORAGE'])publicErrors.add(code);
+for(const code of ['ORBIT_OPERATOR_REQUIRED','ORBIT_PROJECT_NOT_FOUND','ORBIT_PROJECT_LIMIT','ORBIT_PROJECT_EXPIRED','ORBIT_INVALID_PROJECT','ORBIT_INVALID_ORIGIN','ORBIT_INVALID_OWNER','ORBIT_APP_KEY_INVALID','ORBIT_ORIGIN_DENIED','ORBIT_WALLET_MISMATCH','ORBIT_CHALLENGE_INVALID','ORBIT_CHALLENGE_EXPIRED','ORBIT_SIGNATURE_INVALID','ORBIT_SESSION_REQUIRED','ORBIT_SESSION_EXPIRED','ORBIT_RECORD_INVALID','ORBIT_RECORD_NOT_FOUND','ORBIT_RECORD_LIMIT','ORBIT_QUOTA_EXCEEDED','ORBIT_LICENSE_INVALID','ORBIT_LICENSE_EXPIRED','ORBIT_RATE_LIMIT','ORBIT_DISABLED'])publicErrors.add(code);
 publicErrors.add('ROLLBACK_TARGET_NOT_IN_HISTORY');
 publicErrors.add('RECOVERY_VERIFICATION_ONLY');
 for(const code of ['PUBLIC_UPLOADS_DISABLED','PUBLIC_UPLOADS_TESTNET_ONLY','UPLOAD_SIGNATURE_INVALID','INVALID_UPLOAD_CHALLENGE','UPLOAD_CHALLENGE_EXPIRED','UPLOAD_CHALLENGE_WALLET_MISMATCH','UPLOAD_CHALLENGE_CONTEXT_CHANGED','UPLOAD_OWNER_REQUIRED','UPLOAD_SESSION_EXPIRED','UPLOAD_AUTH_RATE_LIMIT','PUBLIC_UPLOAD_SIZE_LIMIT','PUBLIC_UPLOAD_PENDING_LIMIT','PUBLIC_UPLOAD_PENDING_BYTES_LIMIT','MORE_CONFIRMED_TEST_KAS_REQUIRED','FEE_CAP_EXCEEDED','RPC_INVALID_FEE_RATE','UTXO_RESPONSE_LIMIT','INVALID_UTXO_SET','INVALID_FEE_RATE','HEAD_SEQUENCE_CONFLICT','HEAD_REVIEW_EXPIRED','HEAD_HISTORY_LIMIT','ORIGINAL_PAYMENT_REQUIRED','UPDATE_PAYMENT_REQUIRED','HEAD_CONFIRMED_PAYMENT_REQUIRED','INVALID_HEAD_TIME','INVALID_HEAD_RECORD','INVALID_HEAD_SEQUENCE','ORIGINAL_AUTHOR_REQUIRED'])publicErrors.add(code);
 export async function startPeerServer({store,host='127.0.0.1',port=0,origins=[],viewerOrigins=[],tls,log=()=>{}}){
- const replicas=new ReplicaData(store);let authWindow=0,authCount=0;const ipConnections=new Map(),ipChallenges=new Map();
+ const replicas=new ReplicaData(store);const orbit=typeof store.base==='function'?await new OrbitStore(store).init():null;if(orbit)store.orbitVersion=1;let authWindow=0,authCount=0;const ipConnections=new Map(),ipChallenges=new Map();
  const allowed=new Set(origins.map(origin=>{const parsed=new URL(origin);if(parsed.origin!==origin||parsed.username||parsed.password||!['https:','http:'].includes(parsed.protocol)||parsed.protocol==='http:'&&!['localhost','127.0.0.1','[::1]'].includes(parsed.hostname))throw Error('INVALID_ALLOWED_ORIGIN');return origin;}));
  if(!allowed.size)throw Error('EXPLICIT_BROWSER_ORIGINS_REQUIRED');
  const handler=(req,res)=>{res.setHeader('Content-Type','application/json');res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');res.writeHead(req.method==='GET'&&req.url==='/health'?200:404);res.end(JSON.stringify(req.url==='/health'?{protocol:PROTOCOL,networkId:store.network,nodeId:store.nodeId,status:'online'}:{error:'NOT_FOUND'}));};
@@ -92,6 +94,10 @@ export async function startPeerServer({store,host='127.0.0.1',port=0,origins=[],
         else if(request.operation==='get'){const data=await store.get(args);ws.send(pack({id,ok:true},data),{binary:true});return;}
         else throw Error('REPLICA_READ_ONLY');
        }
+      }
+      else if(request.operation.startsWith('orbit')){
+       if(!orbit)throw Error('ORBIT_DISABLED');
+       result=await orbit.handle(request.operation,args,{operator:authenticated,origin,ip,now:store.now()});
       }
       else if(request.operation==='uploadChallenge'){
        if(readOnly||!store.publicUploads.enabled||store.recoveryReadOnly||!store.rpc)throw Error('PUBLIC_UPLOADS_DISABLED');
