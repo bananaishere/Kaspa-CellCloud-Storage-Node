@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "432ad49c0a649fda2a1d7952b2eb0fae50df18fa",
+  "sourceCommit": "47c64d0174dcf55c4648f21d78382f108b924b35",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -39,7 +39,7 @@
     {
       "path": "README.md",
       "bytes": 9239,
-      "sha256": "5d3b3ec9aa749a9232c63b217cf8875f346ff2dcf6365ad44ab5eca86bf53db9"
+      "sha256": "47d692f9dfbdab9def07b29cbbc6197b34fe7485898b797fe2ae3ebdbaa9f5c9"
     },
     {
       "path": "SECURITY.md",
@@ -54,7 +54,7 @@
     {
       "path": "docs/AUDIT.md",
       "bytes": 2361,
-      "sha256": "5dd63610765521686aed826ad21281eeecd6e1246c161aeb610535605f1c1b7a"
+      "sha256": "759ecc32204e2e49a69912ff7e406844a7272bdcde3dc27a8cac9084f14873dc"
     },
     {
       "path": "docs/DISTRIBUTION.md",
@@ -99,12 +99,12 @@
     {
       "path": "docs/POR_MONITOR.md",
       "bytes": 2831,
-      "sha256": "60a9bed9c11190246a1c5638e61eeba43e40836dd76a68038564013e72bccb6a"
+      "sha256": "f00c67c807b195b0c76ab28f4299b07fb137b469cb015a1d8329f2c8fc6c93ad"
     },
     {
       "path": "docs/PUBLIC_TESTNET.md",
       "bytes": 23786,
-      "sha256": "29f55c7560a10790549a672e6bebc0b3b9ed9cf17f474fb91ff9fe600f52c0f4"
+      "sha256": "e59c47cfc346cb5928dc7770b1c36645f4609360f44c0e6cad218071cc8cd35b"
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
@@ -134,7 +134,7 @@
     {
       "path": "docs/START_HERE.pt.md",
       "bytes": 11642,
-      "sha256": "211f139f89504ad2062bccdeb3294e049498ef730e3024d18909c76d66cbf402"
+      "sha256": "0bf09adc20513372bcb1b58c34b428abfdd5e57531b7115e1d1ce503bdd27265"
     },
     {
       "path": "docs/UPDATES.md",
@@ -654,7 +654,7 @@
     {
       "path": "windows/installer.iss",
       "bytes": 1001,
-      "sha256": "b259a3dacd3f4297abdeb2592ac7dae5890866a0df97b6675fcac98a27bac731"
+      "sha256": "981e46ad1713b8f6bd22756a96659d844ba2e37b4a81b16e7cb5ccd0f6649102"
     },
     {
       "path": "windows/mail.mjs",
