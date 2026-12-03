@@ -1,4 +1,5 @@
 import {recommendedTier,deploymentPrice} from './upload-policy.js';
+import {hash} from '../protocol/integrity.js';
 import {paymentPayload,updatePrice,updateIntent} from '../lab/lib/payment-intent.mjs';
 const check=(value,message='TRANSAÇÃO_DIFERENTE_DO_PEDIDO')=>{if(!value)throw Error(message);};
 export function accountScript(address,{testnetOnly=false}={}){
@@ -45,4 +46,30 @@ export function verifySignedReview(unsignedJson,signedJson){
   check(Array.isArray(signed.inputs)&&signed.inputs.length===unsigned.inputs.length&&signed.inputs.every(i=>/^41[a-f0-9]{128}01$/.test(i.signatureScript||'')));
   for(const tx of [unsigned,signed]){delete tx.id;for(const input of tx.inputs)delete input.signatureScript;}
   check(canonical(unsigned)===canonical(signed));return true;
+}
+export function verifyOrbitReview(plan,expected,{now=Date.now()}={}){
+  check(plan?.version===1&&plan.mode==='ORBIT_TESTNET_DRAFT'&&plan.networkId==='testnet-10'&&plan.broadcastEnabled===false&&plan.chainVerified===true,'ORBIT_PLAN_NOT_VERIFIED');
+  check(plan.projectId===expected.projectId&&plan.address===expected.address&&plan.treasuryAddress===expected.treasuryAddress&&plan.totalSompi==='25000000000','ORBIT_PAYMENT_CONTEXT_CHANGED');
+  check(Number.isFinite(plan.expiresAt)&&plan.expiresAt>now&&plan.expiresAt<=now+180000,'ORBIT_REVIEW_EXPIRED');
+  check(typeof plan.unsignedJson==='string'&&plan.unsignedJson.length<=200000);const own=accountScript(expected.address,{testnetOnly:true}),treasury=accountScript(expected.treasuryAddress,{testnetOnly:true});
+  check(hash(plan.unsignedJson)===plan.unsignedSha256,'PLAN_CHANGED');
+  const tx=JSON.parse(plan.unsignedJson);
+  check(tx.version===0&&tx.subnetworkId==='00'.repeat(20)&&tx.lockTime==='0'&&tx.gas==='0'&&Array.isArray(tx.inputs)&&tx.inputs.length>0&&tx.inputs.length<=32&&tx.outputs?.length===2,'INVALID_ORBIT_PAYMENT');
+  let funding=0n;const seen=new Set();
+  for(const [ordinal,input] of tx.inputs.entries()){
+    const key=input.transactionId+':'+input.index;
+    check(/^[a-f0-9]{64}$/.test(input.transactionId)&&Number.isInteger(input.index)&&input.index>=0&&input.index<=4294967295&&!seen.has(key),'INVALID_ORBIT_PAYMENT');seen.add(key);
+    check(input.sequence===String(ordinal)&&input.sigOpCount===1&&input.computeBudget===0&&!input.signatureScript,'INVALID_ORBIT_PAYMENT');
+    check(input.utxo?.address===expected.address&&input.utxo.scriptPublicKey===own&&input.utxo.isCoinbase===false&&!input.utxo.covenantId&&integer(input.utxo.blockDaaScore)>0n,'INVALID_ORBIT_PAYMENT');
+    const amount=integer(input.utxo.amount);check(amount>0n&&amount<=18446744073709551615n,'INVALID_ORBIT_PAYMENT');funding+=amount;
+  }
+  tx.outputs.forEach(out=>check(!out.covenant,'INVALID_ORBIT_PAYMENT'));
+  check(tx.outputs[0].scriptPublicKey===treasury&&integer(tx.outputs[0].value)===25000000000n,'INVALID_ORBIT_PAYMENT');
+  const change=integer(tx.outputs[1].value),fee=funding-25000000000n-change;
+  check(tx.outputs[1].scriptPublicKey===own&&change>0n&&fee>0n&&fee<=10000000n,'INVALID_ORBIT_PAYMENT');
+  check(plan.signInputs?.length===tx.inputs.length&&plan.signInputs.every((s,i)=>s.index===i&&s.sighashType===1),'INVALID_ORBIT_PAYMENT');
+  const payload='cellcloud-orbit-licence:'+expected.projectId;
+  check(tx.payload===[...new TextEncoder().encode(payload)].map(n=>n.toString(16).padStart(2,'0')).join(''),'ORBIT_PAYMENT_CONTEXT_CHANGED');
+  check(integer(plan.feeSompi)===fee&&integer(plan.changeSompi)===change,'INVALID_ORBIT_PAYMENT');
+  return {verified:true,totalSompi:'25000000000',feeSompi:String(fee)};
 }

@@ -42,6 +42,13 @@ CellCloud-signed token. The private signing key stays offline; only
 Testnet treasury:
 `kaspatest:qrcr94cg97wttesqe666c0tedchgsla8v0t0xtz36h0kq4c9sra7sg874r00y`
 
+The Orbit dashboard can build and submit this payment with the owner wallet.
+The owner signs a Testnet-10 transaction with exactly **250 tKAS** to the
+treasury and the project ID in the payload
+(`cellcloud-orbit-licence:<projectId>`). The node checks the signed transaction,
+the treasury output, the payload and the on-chain acceptance before activating
+the licence. The manual signed-token flow remains available as a fallback.
+
 Issue a paid licence after verifying the payment:
 
 ```bash
@@ -148,6 +155,7 @@ KasWare, use the same normalization as the CellCloud app.
 | `orbitProjectStats` | operator token | aggregate metadata |
 | `orbitProjectDelete` | operator token | delete a project and its data |
 | `orbitLicenseActivate` | operator token | install a signed licence |
+| `orbitActivatePayment` | operator token | verify a 250 tKAS transaction and activate six months |
 
 The session token is returned only once and stored hashed in memory. It expires
 after one hour of inactivity. Challenges expire after five minutes.

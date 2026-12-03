@@ -4,8 +4,9 @@ import {randomBytes} from 'node:crypto';
 import {atomic} from './store.mjs';
 import {hash,isDigest} from '../protocol/integrity.js';
 import {accountScript} from '../src/wallet-verifier.js';
+import {NETWORKS} from '../protocol/network.js';
 import {
- ORBIT_VERSION,ORBIT_PROTOCOL,ORBIT_AUTH_PROTOCOL,ORBIT_PLAN,ORBIT_AUTH_TTL_MS,ORBIT_SESSION_TTL_MS,ORBIT_LIMITS,
+ ORBIT_VERSION,ORBIT_PROTOCOL,ORBIT_AUTH_PROTOCOL,ORBIT_PLAN,ORBIT_PRICE_SOMPI,orbitPaymentPayload,ORBIT_AUTH_TTL_MS,ORBIT_SESSION_TTL_MS,ORBIT_LIMITS,
  orbitAuthMessage,verifyOrbitWalletSignature,orbitLicenseMessage,verifyOrbitLicense,pilotOrbitLicense,orbitLicenseActive,
  isOrbitProjectId,isOrbitAppKey,isOrbitCollection,isOrbitRecordId,normalizeOrbitOrigin,validateOrbitOwner,
  validateOrbitCiphertext,validateOrbitIv
@@ -18,6 +19,7 @@ const cleanName=value=>{
 };
 const projectFields='appKey,appOrigin,collections,createdAt,id,license,name,owner,stats,updatedAt,version';
 const licenseFields='expiresAt,issuedAt,plan,price,status';
+const licensePaymentFields='expiresAt,issuedAt,payment,plan,price,status';
 
 export class OrbitStore{
  constructor(store){
@@ -40,15 +42,17 @@ export class OrbitStore{
   return this;
  }
  validateProject(project){
+  const license=project?.license,licenseKey=license&&typeof license==='object'?Object.keys(license).sort().join(','):'',payment=license?.payment;
   if(project?.version!==1||Object.keys(project).sort().join(',')!==projectFields||!isOrbitProjectId(project.id)||
      typeof project.name!=='string'||project.name.length<1||project.name.length>80||!isDigest(project.appKey)||
      !Number.isSafeInteger(project.createdAt)||!Number.isSafeInteger(project.updatedAt)||
      !project.stats||!Number.isSafeInteger(project.stats.users)||!Number.isSafeInteger(project.stats.records)||
      !Number.isSafeInteger(project.stats.bytes)||!project.collections||typeof project.collections!=='object'||Array.isArray(project.collections)||
-     !project.license||Object.keys(project.license).sort().join(',')!==licenseFields||
-     !['pilot','active'].includes(project.license.status)||!Number.isSafeInteger(project.license.issuedAt)||
-     !Number.isSafeInteger(project.license.expiresAt)||project.license.plan!==ORBIT_PLAN.id||
-     project.license.price?.testnet!==ORBIT_PLAN.testnetPrice||project.license.price?.mainnet!==ORBIT_PLAN.mainnetPrice)throw Error('INVALID_ORBIT_PROJECT');
+     !license||![licenseFields,licensePaymentFields].includes(licenseKey)||
+     !['pilot','active'].includes(license.status)||!Number.isSafeInteger(license.issuedAt)||
+     !Number.isSafeInteger(license.expiresAt)||license.plan!==ORBIT_PLAN.id||
+     license.price?.testnet!==ORBIT_PLAN.testnetPrice||license.price?.mainnet!==ORBIT_PLAN.mainnetPrice||
+     payment&&(!isDigest(payment.transactionId)||payment.amountSompi!==ORBIT_PRICE_SOMPI||payment.treasuryAddress!==NETWORKS['testnet-10'].treasury||!Number.isSafeInteger(payment.paidAt)))throw Error('INVALID_ORBIT_PROJECT');
   normalizeOrbitOrigin(project.appOrigin);
   try{accountScript(project.owner,{testnetOnly:true});}catch{throw Error('INVALID_ORBIT_PROJECT');}
   if(!isOrbitAppKey(project.appKey))throw Error('INVALID_ORBIT_PROJECT');
@@ -95,6 +99,19 @@ export class OrbitStore{
   const body=verifyOrbitLicense(args.license,{projectId:project.id,owner:project.owner,now:this.store.now()});
   const next={...project,license:{status:'active',plan:body.plan,issuedAt:body.issuedAt,expiresAt:body.expiresAt,price:body.price},updatedAt:this.store.now()};
   await this.writeProject(next);return {project:this.publicProject(next)};
+ }
+ async activatePayment(args,ctx){
+  operatorOnly(ctx);
+  const project=this.projects.get(args.projectId);if(!project)throw Error('ORBIT_PROJECT_NOT_FOUND');
+  if(!this.store.rpc?.verifyOrbit)throw Error('PEER_PAYMENT_RPC_REQUIRED');
+  if(args.plan?.projectId!==project.id||args.plan?.address!==project.owner)throw Error('ORBIT_PAYMENT_CONTEXT_CHANGED');
+  const confirmation=await this.store.rpc.verifyOrbit(args.plan,args.signedJson,project.id);
+  const transactionId=args.plan.transactionId;
+  for(const item of this.projects.values())if(item.license.payment?.transactionId===transactionId)throw Error('ORBIT_LICENSE_INVALID');
+  const now=this.store.now(),base=orbitLicenseActive(project.license,{now})?project.license.expiresAt:now;
+  const license={status:'active',plan:ORBIT_PLAN.id,issuedAt:now,expiresAt:base+ORBIT_PLAN.months*30*24*60*60*1000,price:{testnet:ORBIT_PLAN.testnetPrice,mainnet:ORBIT_PLAN.mainnetPrice},payment:{transactionId,amountSompi:ORBIT_PRICE_SOMPI,treasuryAddress:args.plan.treasuryAddress,paidAt:now}};
+  const next={...project,license,updatedAt:now};this.validateProject(next);await this.writeProject(next);
+  return {project:this.publicProject(next),confirmation};
  }
  async deleteProject(args,ctx){
   operatorOnly(ctx);const project=this.projects.get(args.projectId);if(!project)throw Error('ORBIT_PROJECT_NOT_FOUND');
@@ -216,6 +233,7 @@ export class OrbitStore{
   if(operation==='orbitProjectStats')return this.projectStats(args,ctx);
   if(operation==='orbitProjectDelete')return this.deleteProject(args,ctx);
   if(operation==='orbitLicenseActivate')return this.activateLicense(args,ctx);
+  if(operation==='orbitActivatePayment')return this.activatePayment(args,ctx);
   if(operation==='orbitChallenge')return this.challenge(args,ctx);
   if(operation==='orbitAuth')return this.auth(args,ctx);
   if(operation==='orbitPut')return this.put(args);
