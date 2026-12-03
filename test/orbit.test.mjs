@@ -11,6 +11,8 @@ import {PeerClient} from '../src/peer-client.js';
 import {ed25519} from '@noble/curves/ed25519.js';
 import {bytesToHex,hexToBytes,randomBytes} from '@noble/hashes/utils.js';
 import {ORBIT_PLAN,signOrbitLicense,verifyOrbitLicense,pilotOrbitLicense,orbitLicenseActive} from '../protocol/orbit.js';
+import {paymentEngine} from '../protocol/payment-engine.js';
+import {NETWORKS} from '../protocol/network.js';
 
 const ownerKey=new k.PrivateKey('01'.repeat(32)),owner=ownerKey.toPublicKey().toAddress('testnet').toString();
 const userKey=new k.PrivateKey('02'.repeat(32)),userPublic=userKey.toPublicKey().toString().slice(-64),user=userKey.toPublicKey().toAddress('testnet').toString();
@@ -37,6 +39,7 @@ test('Orbit license signatures bind project, owner, plan and six-month price',()
 
 test('Orbit stores only ciphertext, authenticates a wallet, paginates records and exposes aggregate metadata to the owner',async t=>{
  const directory=await temp(t),store=await new PeerStore({directory,quotaBytes:64*1024**2}).init();
+ store.rpc={verifyOrbit:async()=>({accepted:true,confirmations:1})};
  let server=await startPeerServer({store,origins:['http://127.0.0.1:5191','http://127.0.0.1:5192']});
  const peer=await ownerPeer(server,store);t.after(async()=>{peer.close();await server.close();});
  const created=await peer.request('orbitProjectCreate',{name:'Notes',owner,appOrigin:'http://127.0.0.1:5191'});
@@ -58,6 +61,14 @@ test('Orbit stores only ciphertext, authenticates a wallet, paginates records an
  assert.equal(stats.project.collections.profile.records,1);
  assert.equal(JSON.stringify(stats).includes(user),false,'owner metadata must not list the end-user wallet');
  assert.equal(stats.project.license.plan,'orbit-6m');assert.equal(stats.project.license.price.testnet,'250');
+ const engine=paymentEngine(k),utxo={outpoint:{transactionId:'22'.repeat(32),index:0},amount:'30000000000',scriptPublicKey:k.payToAddressScript(new k.Address(owner)).toJSON(),blockDaaScore:'10',isCoinbase:false};
+ const plan=engine.prepareOrbitPayment({networkId:'testnet-10',address:owner,treasuryAddress:NETWORKS['testnet-10'].treasury,projectId,utxos:[utxo],virtualDaaScore:100,feeRate:1});
+ Object.assign(plan,{anchor:'aa'.repeat(32),chainVerified:true,expiresAt:Date.now()+120000});
+ const unsigned=k.Transaction.deserializeFromSafeJSON(plan.unsignedJson),signed=k.signTransaction(unsigned,[ownerKey],true),signedJson=signed.serializeToSafeJSON();unsigned.free();signed.free();
+ const activated=await peer.request('orbitActivatePayment',{projectId,plan,signedJson});
+ assert.equal(activated.project.license.status,'active');assert.equal(activated.project.license.payment.transactionId,plan.transactionId);
+ assert.ok(activated.project.license.expiresAt>stats.project.license.expiresAt);
+ await assert.rejects(()=>peer.request('orbitActivatePayment',{projectId,plan,signedJson}),/ORBIT_LICENSE_INVALID/);
  await assert.rejects(()=>peer.request('orbitChallenge',{projectId,appKey:'00'.repeat(32),address:user,publicKey:userPublic}),/ORBIT_APP_KEY_INVALID/);
  const other=clientFor(server.port,'http://127.0.0.1:5192'),hello=await other.connect();other.trust(hello.nodeId);
  await assert.rejects(()=>other.request('orbitChallenge',{projectId,appKey,address:user,publicKey:userPublic}),/ORBIT_ORIGIN_DENIED/);

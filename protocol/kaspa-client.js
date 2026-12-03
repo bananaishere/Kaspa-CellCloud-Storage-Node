@@ -56,6 +56,23 @@ export class DirectKaspaClient{
   }catch(error){await this.close();throw error;}
  }
  expected({address,manifestId,sizeBytes,update}){const config=requirePaymentNetwork(this.network);return {address,manifestId,sizeBytes,tier:update?'UPDATE':recommendedTier(sizeBytes),split:'90/10',treasuryAddress:config.treasury,poolAddress:config.pool,...(update?{updateIntent:updateIntent(update)}:{})};}
+ async orbitPlan({address,projectId}){
+  const config=requirePaymentNetwork(this.network);
+  if(!/^[a-f0-9]{32}$/.test(projectId))throw Error('INVALID_ORBIT_PROJECT');
+  const snapshot=await this.snapshot(address),anchor=await this.checkpoint();
+  const plan=this.engine.prepareOrbitPayment({networkId:this.network,address,treasuryAddress:config.treasury,projectId,...snapshot});
+  Object.assign(plan,{anchor,chainVerified:true,expiresAt:Date.now()+120000});
+  return {plan,expected:{projectId,address,treasuryAddress:config.treasury,totalSompi:'25000000000'}};
+ }
+ async verifyOrbit(plan,signedJson,projectId){
+  const config=requirePaymentNetwork(this.network);
+  const expected={projectId,address:plan?.address,treasuryAddress:config.treasury,totalSompi:'25000000000'};
+  this.engine.validateOrbitPayment(plan,signedJson,expected);
+  if(!isDigest(plan.anchor))throw Error('INVALID_TRACKING_ID');
+  const confirmation=await this.acceptance(plan.anchor,plan.transactionId);
+  if(!confirmation.accepted||confirmation.confirmations<1)throw Error('PAYMENT_CONFIRMATION_REQUIRED');
+  return confirmation;
+ }
  async prepare(args){
   const expected=this.expected(args),snapshot=await this.snapshot(args.address);
   const plan=this.engine.prepareTestnetPayment({...expected,...snapshot,networkId:this.network,...(expected.updateIntent?{update:{...expected.updateIntent,sizeBytes:expected.sizeBytes}}:{})});

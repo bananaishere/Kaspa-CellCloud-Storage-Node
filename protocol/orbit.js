@@ -10,6 +10,8 @@ export const ORBIT_PROTOCOL='cellcloud-orbit';
 export const ORBIT_AUTH_PROTOCOL='cellcloud-orbit-auth';
 export const ORBIT_LICENSE_PROTOCOL='cellcloud-orbit-license';
 export const ORBIT_PLAN=Object.freeze({id:'orbit-6m',months:6,testnetPrice:'250',mainnetPrice:'250',split:'100/0'});
+export const ORBIT_PRICE_SOMPI='25000000000';
+export const orbitPaymentPayload=projectId=>'cellcloud-orbit-licence:'+projectId;
 export const ORBIT_LICENSE_PUBLIC_KEY='fc8f49ac879e7b811453708c54df403587439a1ab45ed1275c0e3e2b8fb78e14';
 export const ORBIT_AUTH_TTL_MS=5*60*1000;
 export const ORBIT_SESSION_TTL_MS=60*60*1000;
