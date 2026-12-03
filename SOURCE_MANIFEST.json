@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "c9388cf2b51bf1600d30f6d1b1739bb5d92e7424",
+  "sourceCommit": "ccd6e9d5381ede32d4caf5254f399f4b129e3a70",
   "releaseVersion": "0.2.0-testnet.5",
   "license": "MIT",
   "network": "testnet-10",
@@ -32,9 +32,24 @@
       "sha256": "21f8cfeb89aaef4e2d451dff888a6c8c533a3dfae642453f6036effd21a29720"
     },
     {
+      "path": "LICENSE",
+      "bytes": 1069,
+      "sha256": "c68a41bce3cfa64062a28d48c371317e4e01e43210d59a395cdc8f546ae7bcd8"
+    },
+    {
+      "path": "README.md",
+      "bytes": 9239,
+      "sha256": "7333885ef63175bcc0f6a589bcda4a49a1bcfeee481b7ef280cc6259d37828ff"
+    },
+    {
+      "path": "SECURITY.md",
+      "bytes": 3140,
+      "sha256": "bb0ef33f139d773a7732f4ca53ba5bcd3a7b9d8e5228ec8d5bdb32ba85057ecb"
+    },
+    {
       "path": "bin/cellcloud-node.mjs",
-      "bytes": 1077,
-      "sha256": "054bf3854242488dc1c180ca1273f377bda8ef1541a1cf49e63bf3eb1286a795"
+      "bytes": 1162,
+      "sha256": "a927a3a0b18a78f07500c764be3c3d306e9521a2d13e79b05794c24b2dfe774b"
     },
     {
       "path": "docs/AUDIT.md",
@@ -67,19 +82,24 @@
       "sha256": "93957a32b25200dc083a96dcd6676fb0782c8008388e1b79e15908866d70fc1b"
     },
     {
+      "path": "docs/ORBIT.md",
+      "bytes": 6849,
+      "sha256": "55ca33520f70a7ca7b683c85853b254b3e0af58a2d417a036f802c48a8d2d3a4"
+    },
+    {
       "path": "docs/PAYOUTS.md",
       "bytes": 2408,
       "sha256": "c8aa8e85d75bce6ab1732c709b3dbf52410a9ddde03de6579177e3ad4c9e8328"
     },
     {
-      "path": "docs/POR_MONITOR.md",
-      "bytes": 2831,
-      "sha256": "ebbca6af18f57836a2e098bd5931a3afef2686fa7e409cd6ad4b5c18f4e39b7d"
-    },
-    {
       "path": "docs/POR.md",
       "bytes": 2042,
       "sha256": "6d34541fa377b303d84d137cc77aef223a9c507706de96ae29cc0370e5fc14f3"
+    },
+    {
+      "path": "docs/POR_MONITOR.md",
+      "bytes": 2831,
+      "sha256": "ebbca6af18f57836a2e098bd5931a3afef2686fa7e409cd6ad4b5c18f4e39b7d"
     },
     {
       "path": "docs/PUBLIC_TESTNET.md",
@@ -92,24 +112,24 @@
       "sha256": "633b03e9f8e2aec6d0e7a0e4c1497defa06218aeca41258a8b362316b4c21bc6"
     },
     {
-      "path": "docs/REWARDS_POLICY.md",
-      "bytes": 2225,
-      "sha256": "31441182bcce159cfe9d4d64c96a05c9cce82085ba200879aa7d823beb392f78"
-    },
-    {
       "path": "docs/REWARDS.md",
       "bytes": 3008,
       "sha256": "fabaf7bbb43ee7e95900cb52c3add27de624a2105eb1869420a0f274d12553c8"
     },
     {
-      "path": "docs/ROUND_CYCLE.md",
-      "bytes": 2453,
-      "sha256": "118f06bab59df3374e6a8d744f1d30e66539f07227a1b53673e95d4779958df8"
+      "path": "docs/REWARDS_POLICY.md",
+      "bytes": 2225,
+      "sha256": "31441182bcce159cfe9d4d64c96a05c9cce82085ba200879aa7d823beb392f78"
     },
     {
       "path": "docs/ROUND.md",
       "bytes": 2728,
       "sha256": "ba7245b69eb598f4b4309dd2742d20035f4a0e3b2bc6ff23ddb94feadfab18a5"
+    },
+    {
+      "path": "docs/ROUND_CYCLE.md",
+      "bytes": 2453,
+      "sha256": "118f06bab59df3374e6a8d744f1d30e66539f07227a1b53673e95d4779958df8"
     },
     {
       "path": "docs/START_HERE.pt.md",
@@ -162,11 +182,6 @@
       "sha256": "3f7c326cf0cfda64c3983979bac7fbd41a8989d4f4e1e3557a5fb29e4bd5e6a2"
     },
     {
-      "path": "LICENSE",
-      "bytes": 1069,
-      "sha256": "c68a41bce3cfa64062a28d48c371317e4e01e43210d59a395cdc8f546ae7bcd8"
-    },
-    {
       "path": "package.json",
       "bytes": 1753,
       "sha256": "5b2498e8a74b977d8e492525392ef6ad9a9ecf5d5c13574139c9cbb9112f7069"
@@ -217,6 +232,11 @@
       "sha256": "6d59d15a197f4d4b06ae8fdcafda49de1fd849af400251b35122611451c40653"
     },
     {
+      "path": "peer/orbit-store.mjs",
+      "bytes": 16702,
+      "sha256": "45a9cfb0b502b2ed781ec57cd622a26a056a4e6ed5edeac787a181b83abde6bd"
+    },
+    {
       "path": "peer/payout.mjs",
       "bytes": 2243,
       "sha256": "6c2c79707dd305c41f150e78f717cdbdccd386aa7ba0d9eff3fcdf609eb14eec"
@@ -258,13 +278,13 @@
     },
     {
       "path": "peer/server.mjs",
-      "bytes": 15860,
-      "sha256": "4662f863049a614fdd6b82e3ead1383b1b874254f269c5e97cecb8702d2c915b"
+      "bytes": 16822,
+      "sha256": "346f2e09f64cb80534c0fbe78354e204452a7323c1ffc1eb9e75b3db79512201"
     },
     {
       "path": "peer/store.mjs",
-      "bytes": 24546,
-      "sha256": "1cb0f0e1eaaeadf88e189a11225905c2fa060a3d584fa82e76ea7a207f2c5d0c"
+      "bytes": 24606,
+      "sha256": "64539fa8c37a6ea925783d27005260676a19bc86054e467d8bf1ec0358a2b23e"
     },
     {
       "path": "pnpm-lock.yaml",
@@ -310,6 +330,11 @@
       "path": "protocol/operator-template.js",
       "bytes": 488,
       "sha256": "60b811862cc0218c611ebc8ca36800f1f39fa9196a6a34cc8a2538e927793569"
+    },
+    {
+      "path": "protocol/orbit.js",
+      "bytes": 5681,
+      "sha256": "1e0320aa369000428defa84cfeebfb814abffd794ed6e1d0d673d25c4bda19e0"
     },
     {
       "path": "protocol/payment-engine.js",
@@ -367,11 +392,6 @@
       "sha256": "d823d9120c2bf8a5ca42f88fe03b73ddabd4c989c1c63ce539923d25ca456c23"
     },
     {
-      "path": "README.md",
-      "bytes": 8356,
-      "sha256": "0edf87f435d9b30fab8c34a75d79514980062fcb32b06a8a6dfe38e886f621b2"
-    },
-    {
       "path": "scripts/auto-update.ps1",
       "bytes": 5095,
       "sha256": "64aa2d1864aed36f682ae3be9a3f502a29e1abf17e740909d1d228a39ce41f04"
@@ -385,6 +405,11 @@
       "path": "scripts/mail-operator-registry.mjs",
       "bytes": 7234,
       "sha256": "eb7e99b46b6f733e1babfd6e662bf9a2ab37854586aff692dd82e55869ec130f"
+    },
+    {
+      "path": "scripts/orbit-license.mjs",
+      "bytes": 2715,
+      "sha256": "e32dacaf10b2d46002ada3f446e0169563913a2b31c8830721e7eb0fbc5037b3"
     },
     {
       "path": "scripts/peer-backup.mjs",
@@ -440,11 +465,6 @@
       "path": "scripts/verify-release.mjs",
       "bytes": 1394,
       "sha256": "abc529f6bb39ba3a6977157d66e3c5b49aaea377363b2a99f1fbf2ad550c78ea"
-    },
-    {
-      "path": "SECURITY.md",
-      "bytes": 3140,
-      "sha256": "bb0ef33f139d773a7732f4ca53ba5bcd3a7b9d8e5228ec8d5bdb32ba85057ecb"
     },
     {
       "path": "src/ownership-client.js",
@@ -507,6 +527,11 @@
       "sha256": "815c95aaa7530688bee094766088cfedf61500bcf70856f2846939a0fa1f3d7f"
     },
     {
+      "path": "test/orbit.test.mjs",
+      "bytes": 6573,
+      "sha256": "2a26e3a36bd9e33a890c36ef39bb965e061c5024beb071ebc7e59c02a079e41b"
+    },
+    {
       "path": "test/peer-backup.test.mjs",
       "bytes": 4971,
       "sha256": "ccb07be388b15bfc96ced52cc2944660323438f244962c1717cbf6801c3e45c6"
@@ -547,9 +572,19 @@
       "sha256": "0c638a8fb81d0d5ca28c843f83b5694203f85334e33377c660e07a51535537b8"
     },
     {
-      "path": "vendor/kaspa/kaspa_bg.wasm",
-      "bytes": 11463668,
-      "sha256": "c9657568610ae1d305bc2e1cf85208ceba0d1a7893c4057b38caa8add2ffb0f5"
+      "path": "vendor/kaspa/LICENSE",
+      "bytes": 749,
+      "sha256": "fb06b99a835c4cdade7f2f180fd87c0198d552cf1e0cd14c34716411b009a92f"
+    },
+    {
+      "path": "vendor/kaspa/PROVENANCE.md",
+      "bytes": 447,
+      "sha256": "55c9dd379f81d5834026e9d67612042056740aec5717e3a097ef2d08de71eef6"
+    },
+    {
+      "path": "vendor/kaspa/SHA256SUMS.json",
+      "bytes": 422,
+      "sha256": "a74ba38db45702781d8f1ce3d1a1f88f8ecf0915ca69a9911f8a9e39c24384c0"
     },
     {
       "path": "vendor/kaspa/kaspa.d.ts",
@@ -562,24 +597,14 @@
       "sha256": "6d92cb305d0cc2eb26de9e305b7f7a8c17daa130ad478f0b340b50490557dbcf"
     },
     {
-      "path": "vendor/kaspa/LICENSE",
-      "bytes": 749,
-      "sha256": "fb06b99a835c4cdade7f2f180fd87c0198d552cf1e0cd14c34716411b009a92f"
+      "path": "vendor/kaspa/kaspa_bg.wasm",
+      "bytes": 11463668,
+      "sha256": "c9657568610ae1d305bc2e1cf85208ceba0d1a7893c4057b38caa8add2ffb0f5"
     },
     {
       "path": "vendor/kaspa/package.json",
       "bytes": 372,
       "sha256": "8b61fefaba842c41b805291d95b2f9e81778ec590813a6c34eddcd316659b8d0"
-    },
-    {
-      "path": "vendor/kaspa/PROVENANCE.md",
-      "bytes": 447,
-      "sha256": "55c9dd379f81d5834026e9d67612042056740aec5717e3a097ef2d08de71eef6"
-    },
-    {
-      "path": "vendor/kaspa/SHA256SUMS.json",
-      "bytes": 422,
-      "sha256": "a74ba38db45702781d8f1ce3d1a1f88f8ecf0915ca69a9911f8a9e39c24384c0"
     },
     {
       "path": "viewer/compact-file-link.js",
@@ -595,6 +620,16 @@
       "path": "viewer/policy.js",
       "bytes": 7373,
       "sha256": "fd8648106d78499d6f2ccf5b23bfca8adc7548a08b499b93ad2db110f96da9d1"
+    },
+    {
+      "path": "windows/NodeWindow.cs",
+      "bytes": 73902,
+      "sha256": "8a45e53be76e295eb68c3c8231d007c842c2a1162f647af98f8348a0c26caed1"
+    },
+    {
+      "path": "windows/README.md",
+      "bytes": 4452,
+      "sha256": "112589de42cde9ec2379e6e7cf88074de6860da18d7580f248300700a924aa03"
     },
     {
       "path": "windows/app.manifest",
@@ -622,11 +657,6 @@
       "sha256": "f693b4344f450b73be1859b6a8cf70897dfdd3d3de15b508809a5cf1f8909078"
     },
     {
-      "path": "windows/NodeWindow.cs",
-      "bytes": 73902,
-      "sha256": "8a45e53be76e295eb68c3c8231d007c842c2a1162f647af98f8348a0c26caed1"
-    },
-    {
       "path": "windows/normalize-pe.mjs",
       "bytes": 3180,
       "sha256": "1e865bd4c1b90de75edba8151b36d478899dd981b270df6340f0a8f63ba94e13"
@@ -640,11 +670,6 @@
       "path": "windows/payload.mjs",
       "bytes": 4150,
       "sha256": "614eb307719e0e1cb40d2b4adcdfb3855eb12de2b73d6624cecda3d3f263cdd7"
-    },
-    {
-      "path": "windows/README.md",
-      "bytes": 4452,
-      "sha256": "112589de42cde9ec2379e6e7cf88074de6860da18d7580f248300700a924aa03"
     },
     {
       "path": "windows/smoke.mjs",

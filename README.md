@@ -24,6 +24,24 @@ automatically collects registrations and checks which nodes are active. Each
 operator runs an independent process; the app creator's node is just one
 participant. A profile contains no upload token or private key.
 
+## Orbit: private app database
+
+Orbit is a self-hosted database for apps that need a wallet login and encrypted
+user records. The app owner creates a project on their node, publishes the
+frontend and copies the public project configuration into it. Users sign in with
+KasWare, Kastle or Kaspire; records are encrypted in the browser and the node
+stores ciphertext and metadata only. The owner sees counts, sizes and dates, not
+the content.
+
+- Testnet price: **250 tKAS per project for 6 months** (100% platform).
+- Mainnet price: **250 KAS for 6 months** (mainnet payments disabled).
+- Each new project starts with a six-month pilot licence.
+- Limits: 64 KiB per record, 10,000 records per user, 10,000 users and 256 MiB
+  per project, 8 projects per node.
+
+Operator guide: **[docs/ORBIT.md](docs/ORBIT.md)**. The app integration SDK is
+`src/orbit-client.js` in the app repository.
+
 ## Public wallet uploads (no shared token)
 
 Version **v0.2.0-testnet.4** adds opt-in wallet admission. Existing installations

@@ -77,6 +77,7 @@ export class PeerStore{
   if(!isDigest(nonce))throw Error('INVALID_HELLO_NONCE');
   const body={protocol:PROTOCOL,networkId:this.network,nodeId:this.nodeId,publicKey:this.publicKey,nonce,cellBytes:CELL,data:K,total:N,quotaBytes:this.quotaBytes,usedBytes:this.usedBytes,paymentVerification:Boolean(this.rpc),writesEnabled:!this.recoveryReadOnly&&this.network==='testnet-10'&&Boolean(this.rpc),paymentContext:this.network==='testnet-10'?paymentContext(this.network):null,startedAt:this.startedAt,timestamp:this.now(),replicaChallenge:randomBytes(32).toString('hex'),replicas:this.replicaPeers};
   body.publicUploads=this.publicUploads;
+  if(this.orbitVersion)body.orbitVersion=this.orbitVersion;
   if(this.distributedUploads&&body.writesEnabled&&this.publicUploads.enabled)body.cellPlacementVersion=1;
   if(body.writesEnabled&&this.publicUploads.enabled)body.vaultVersion=1;
   return {body,signature:bytesToHex(ed25519.sign(utf8(canonicalJson(body)),this.secret))};
