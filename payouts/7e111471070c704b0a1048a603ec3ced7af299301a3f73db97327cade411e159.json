@@ -1,0 +1,13 @@
+{
+  "body": {
+    "protocol": "cellcloud-payout-address",
+    "version": 1,
+    "networkId": "testnet-10",
+    "nodeId": "7e111471070c704b0a1048a603ec3ced7af299301a3f73db97327cade411e159",
+    "publicKey": "4a140a96d04102dc2b08693b210a60379056f4f9d22eabb5f352fe5112eeaffc",
+    "address": "kaspatest:qrv3fe4u27djzfnm9mnqx8x9xxks54gzfdjc5gumhwqdpwqsv3ptk3swe0utk",
+    "issuedAt": 1796274179608,
+    "expiresAt": 1804050179608
+  },
+  "signature": "04cdf62d15ceaf4004225b34cf59da7a46a66292de0710d83403dffe9f53d208e04c9cf452ec2232aa86debaaa4df20ca64b92ebcd0bd158acc72cdc995c8b06"
+}
