@@ -39,7 +39,7 @@
     {
       "path": "README.md",
       "bytes": 9239,
-      "sha256": "b71d832adfc9bfbe0587f5d811e46c9d3c31f92a5247b86653195c38e82a9506"
+      "sha256": "ac7ea0efebea5c460cccebede7864cb21cee672a5847f4e9fb7364d14947e369"
     },
     {
       "path": "SECURITY.md",
@@ -54,7 +54,7 @@
     {
       "path": "docs/AUDIT.md",
       "bytes": 2361,
-      "sha256": "95742d69460ba0c4d1d9dc03e90b27dec4095bc0867e0fce1421ffcc51c3734c"
+      "sha256": "3f466da8ead4a1c6bb815213d21bd55616dcd00fcb0f1b6a7f6bc54434003fce"
     },
     {
       "path": "docs/DISTRIBUTION.md",
@@ -99,12 +99,12 @@
     {
       "path": "docs/POR_MONITOR.md",
       "bytes": 2831,
-      "sha256": "5ca5b2bb141b1a9d40b1591f4367188b901e18f564bc92d62aa772396aa37faa"
+      "sha256": "84f952b5040ed63de0b4830a6d6342a829b2de4294c338239ef25a3aba71794d"
     },
     {
       "path": "docs/PUBLIC_TESTNET.md",
       "bytes": 24132,
-      "sha256": "354e3608b248965c06e82fde55806a9f60f2ee3ced6a3c1da3d0f3cf179cf127"
+      "sha256": "9f4f70685b97f0064fc7fc4580f9b6272ade8e5593b64b534c055dd060ddbf4f"
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
@@ -134,7 +134,7 @@
     {
       "path": "docs/START_HERE.pt.md",
       "bytes": 11642,
-      "sha256": "10bee117467c98e4bbb5f08c9fc95a99c52156c1767929a4ef3a2ffc4d841071"
+      "sha256": "0c003fe6a1bc0d06e20faca6f8e2d27d58732dfcd9183f68803c5f03c7d3326b"
     },
     {
       "path": "docs/UPDATES.md",
