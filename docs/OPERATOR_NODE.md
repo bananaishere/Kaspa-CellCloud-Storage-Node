@@ -44,7 +44,9 @@ destes ficheiros e dos dados. Não os coloques no GitHub nem nos links de conte�
 Depois do arranque, guarda o `nodeId` público no campo `expectedNodeId` do JSON.
 As ligações de diagnóstico seguintes exigirão essa identidade. Reiniciar preserva
 identidade, token, células, recibos e histórico. Um segundo processo com o mesmo
-diretório é recusado. Nunca apagues `node.lock` sem confirmar que o PID já terminou.
+diretório é recusado. No arranque, um `node.lock` cujo PID já não existe ou que é
+anterior ao arranque do sistema é removido automaticamente. Um PID ainda vivo
+nunca é removido; nesse caso o segundo processo continua a ser recusado.
 
 ## Diagnóstico só de leitura
 

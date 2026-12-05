@@ -5,6 +5,7 @@ import WebSocket from 'ws';
 import {operatorTemplate} from '../protocol/operator-template.js';
 import {validateOperatorConfig} from '../peer/operator-config.mjs';
 import {PeerStore} from '../peer/store.mjs';
+import {acquireNodeLock} from '../peer/node-lock.mjs';
 import {diagnoseOperator} from '../peer/operator-doctor.mjs';
 import {isDigest} from '../protocol/integrity.js';
 import {validateManifest} from '../protocol/manifest.js';
@@ -48,11 +49,11 @@ async function writeSettings(settings){
 }
 async function withStoppedStore(action){
  const lock=path.resolve(config.data,config.network,'node.lock');let handle;
- try{await fs.mkdir(path.dirname(lock),{recursive:true,mode:0o700});handle=await fs.open(lock,'wx',0o600);await handle.writeFile(String(process.pid));}
+ try{handle=await acquireNodeLock(lock);}
  catch{throw Error('NODE_MUST_BE_STOPPED');}
  let store;
  try{store=await new PeerStore({directory:config.data,network:config.network,quotaBytes:Math.max(config.quotaBytes,1024**4),rpc:null,publicUploads:config.publicUploads,blockedAuthors:config.blockedAuthors}).init();return await action(store);}
- finally{store?.close();await handle.close();await fs.rm(lock,{force:true});}
+ finally{store?.close();await handle?.release();}
 }
 
 if(command==='list-publications'){
