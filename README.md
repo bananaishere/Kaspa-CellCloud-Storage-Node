@@ -14,8 +14,8 @@ It does not contain the React dApp, browser wallet extensions or laboratory data
 
 **[Guia passo a passo em português](docs/START_HERE.pt.md)** · **[Windows installer guide](windows/README.md)** · **[Releases](https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node/releases)**
 
-**[Download the Windows x64 test installer](https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node/releases/download/windows-testnet.40/CellCloud-Node-Testnet-0.2.0-testnet.40-Windows-x64.exe)** ·
-[Release notes and SHA-256](https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node/releases/tag/windows-testnet.40)
+**[Download the Windows x64 test installer](https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node/releases/download/windows-testnet.41/CellCloud-Node-Testnet-0.2.0-testnet.41-Windows-x64.exe)** ·
+[Release notes and SHA-256](https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node/releases/tag/windows-testnet.41)
 
 The Windows app ships with a dark theme and a light theme toggle in the header.
 
