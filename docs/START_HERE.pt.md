@@ -13,7 +13,7 @@
   padrão usa loopback e dispensa domínio, portas públicas e registo. A
   localização do nó por si só não cifra ficheiros.
 
-No Windows x64, usa o [instalador da Testnet-10](https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node/releases/download/windows-testnet.41/CellCloud-Node-Testnet-0.2.0-testnet.40-Windows-x64.exe).
+No Windows x64, usa o [instalador da Testnet-10](https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node/releases/download/windows-testnet.41/CellCloud-Node-Testnet-0.2.0-testnet.41-Windows-x64.exe).
 
 O programa abre com tema escuro; o botão **Tema claro** no cabeçalho alterna e
 guarda a escolha. **Configuração**, **Controlo** e **Publicações** são cartões
