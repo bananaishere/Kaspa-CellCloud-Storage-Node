@@ -78,8 +78,8 @@
     },
     {
       "path": "docs/OPERATOR_NODE.md",
-      "bytes": 11563,
-      "sha256": "93957a32b25200dc083a96dcd6676fb0782c8008388e1b79e15908866d70fc1b"
+      "bytes": 11715,
+      "sha256": "465f28c9a1312d267230da809a2d11c24d6b0ee1beca712ffc3be49be32ea6f7"
     },
     {
       "path": "docs/ORBIT.md",
@@ -203,8 +203,8 @@
     },
     {
       "path": "peer/cli.mjs",
-      "bytes": 7001,
-      "sha256": "254f4f5cbcd9f674e83db2d0f66e2b29f0285070e1a66f7c736332ebe5df6350"
+      "bytes": 6704,
+      "sha256": "56efb49fe8f6eaa8de130cd73eee54c40710cbbb79fd2abc7d8757ca77e18bde"
     },
     {
       "path": "peer/distribution.mjs",
@@ -220,6 +220,11 @@
       "path": "peer/mainnet-readiness.mjs",
       "bytes": 3279,
       "sha256": "78fa0a50043dcf33ee17075fe85bb0159ccaaa105cf86ab23d019147708ddb0f"
+    },
+    {
+      "path": "peer/node-lock.mjs",
+      "bytes": 3914,
+      "sha256": "23a3efb8edd6c8d7a25ad13835221f83450e2ad179fe81520c3b95a5a4bc74fc"
     },
     {
       "path": "peer/operator-config.mjs",
@@ -659,7 +664,7 @@
     {
       "path": "windows/installer.iss",
       "bytes": 1001,
-      "sha256": "407130972afedd54176580f8273353b8deea185dfd4c679d2d820a549870dba6"
+      "sha256": "d7e7222bd8abfc20c147c09755cbae4509f037c191dd41204ab592095157e256"
     },
     {
       "path": "windows/mail.mjs",
@@ -673,8 +678,8 @@
     },
     {
       "path": "windows/operator.mjs",
-      "bytes": 8376,
-      "sha256": "e4eaea71a665f13f6dc815186c143449cc9e05bd9a782a5d77e2ee15dd3ba403"
+      "bytes": 8293,
+      "sha256": "663d39e4eca931016b7287260ad62a55d4c5184fced9b454ad45f4a3c8621880"
     },
     {
       "path": "windows/payload.mjs",
