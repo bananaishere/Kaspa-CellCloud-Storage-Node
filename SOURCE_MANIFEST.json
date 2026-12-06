@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "5ffe96c690d87c543122863991f2bb49d58321d5",
+  "sourceCommit": "969f5372f2488266050a94eb3a37f61e9e6008f9",
   "releaseVersion": "0.2.0-testnet.42",
   "license": "MIT",
   "network": "testnet-10",
