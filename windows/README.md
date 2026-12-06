@@ -88,5 +88,12 @@ receipts are preserved. The check and registration buttons refer to the
 current k@sMail app. The pilot still needs to approve that profile for
 delivery.
 
+If **Check k@sMail** or **Open mail registration** is greyed out, the node is not
+running, the app is busy, or the mail service was enabled after the node had
+already started. Stop the node, keep **Accept k@sMail** checked and the mail port
+different from the file port, start the node, wait for **Running**, then use
+**Check k@sMail**. **Open mail registration** becomes available only after that
+check succeeds.
+
 The test installer is unsigned. Keep local data, private configuration and
 keys out of the release.
