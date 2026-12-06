@@ -638,8 +638,8 @@
     },
     {
       "path": "windows/NodeWindow.cs",
-      "bytes": 76421,
-      "sha256": "76000948050fd41fb119a72f6e90c4b56b65ae5e0540aed17488c22ba29817b4"
+      "bytes": 76459,
+      "sha256": "35682cc0c022b0be20db3af2c748baaeec8ee984ac287cf1ed6c80e2d9213d6b"
     },
     {
       "path": "windows/public-settings.mjs",
