@@ -2,7 +2,7 @@
 
 **EXPERIMENTAL · TESTNET-10 ONLY · MAINNET PAYMENTS DISABLED**
 
-Release: **v0.2.0-testnet.42**. Use tKAS and non-essential test files only.
+Release: **v0.2.0-testnet.43**. Use tKAS and non-essential test files only.
 
 Standalone Testnet-10 storage daemon for CellCloud operators. This repository
 contains the node runtime, shared protocol, Kaspa WASM bindings and node tests.
@@ -14,8 +14,8 @@ It does not contain the React dApp, browser wallet extensions or laboratory data
 
 **[Guia passo a passo em português](docs/START_HERE.pt.md)** · **[Windows installer guide](windows/README.md)** · **[Releases](https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node/releases)**
 
-**[Download the Windows x64 test installer](https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node/releases/download/windows-testnet.42/CellCloud-Node-Testnet-0.2.0-testnet.42-Windows-x64.exe)** ·
-[Release notes and SHA-256](https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node/releases/tag/windows-testnet.42)
+**[Download the Windows x64 test installer](https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node/releases/download/windows-testnet.43/CellCloud-Node-Testnet-0.2.0-testnet.43-Windows-x64.exe)** ·
+[Release notes and SHA-256](https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node/releases/tag/windows-testnet.43)
 
 The Windows app ships with a dark theme and a light theme toggle in the header.
 
