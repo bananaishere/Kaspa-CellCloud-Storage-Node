@@ -1,7 +1,7 @@
 {
   "version": 1,
   "sourceCommit": "5ffe96c690d87c543122863991f2bb49d58321d5",
-  "releaseVersion": "0.2.0-testnet.5",
+  "releaseVersion": "0.2.0-testnet.42",
   "license": "MIT",
   "network": "testnet-10",
   "mainnetPayments": false,
@@ -38,8 +38,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 9239,
-      "sha256": "ac7ea0efebea5c460cccebede7864cb21cee672a5847f4e9fb7364d14947e369"
+      "bytes": 9240,
+      "sha256": "233349b2c95adc0fe7b1aeb4ef1bcd5a0d0e5f84bc320177a0dc471ec4f425cf"
     },
     {
       "path": "SECURITY.md",
@@ -54,7 +54,7 @@
     {
       "path": "docs/AUDIT.md",
       "bytes": 2361,
-      "sha256": "3f466da8ead4a1c6bb815213d21bd55616dcd00fcb0f1b6a7f6bc54434003fce"
+      "sha256": "00c80e5f4340800ca8d9f5c7d1f4230d8475c496a4b16e66b5a8a59bec113f0e"
     },
     {
       "path": "docs/DISTRIBUTION.md",
@@ -99,12 +99,12 @@
     {
       "path": "docs/POR_MONITOR.md",
       "bytes": 2831,
-      "sha256": "84f952b5040ed63de0b4830a6d6342a829b2de4294c338239ef25a3aba71794d"
+      "sha256": "eb7ecbbcb0b61000bea624c8b2e925351e66b11e9b3a2fd298d2e40ddc7b67d2"
     },
     {
       "path": "docs/PUBLIC_TESTNET.md",
       "bytes": 24132,
-      "sha256": "9f4f70685b97f0064fc7fc4580f9b6272ade8e5593b64b534c055dd060ddbf4f"
+      "sha256": "29ab0a9afc6fe95bd91dde57907cbc400cd88f79e4a8c658d6bf62d0252b528e"
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
@@ -134,7 +134,7 @@
     {
       "path": "docs/START_HERE.pt.md",
       "bytes": 11642,
-      "sha256": "10ffcdee8dab25a07a04139d07970b22b9a22460876f0a32a297d422a061fd92"
+      "sha256": "e2cb26ee582b4bac35ad6327cb50992e1c73385e792c6bd32c8b30adb2bae5ce"
     },
     {
       "path": "docs/UPDATES.md",
@@ -183,8 +183,8 @@
     },
     {
       "path": "package.json",
-      "bytes": 1753,
-      "sha256": "5b2498e8a74b977d8e492525392ef6ad9a9ecf5d5c13574139c9cbb9112f7069"
+      "bytes": 1754,
+      "sha256": "7f9b6bf295d52933142c211f6e415ff565c9c27734d69ae8491cc0468f46923b"
     },
     {
       "path": "payouts/README.md",
@@ -223,8 +223,8 @@
     },
     {
       "path": "peer/node-lock.mjs",
-      "bytes": 3914,
-      "sha256": "23a3efb8edd6c8d7a25ad13835221f83450e2ad179fe81520c3b95a5a4bc74fc"
+      "bytes": 3878,
+      "sha256": "34a21cabc9aba5096a1626ef8467ef0751aa62eca24ed6de96996602fcc1e76f"
     },
     {
       "path": "peer/operator-config.mjs",
@@ -468,8 +468,8 @@
     },
     {
       "path": "scripts/verify-release.mjs",
-      "bytes": 1394,
-      "sha256": "abc529f6bb39ba3a6977157d66e3c5b49aaea377363b2a99f1fbf2ad550c78ea"
+      "bytes": 1814,
+      "sha256": "251c9df5820ccda2cfc723319f5581f79bd3be648091190c4c4f3138a62e48b6"
     },
     {
       "path": "src/ownership-client.js",
@@ -638,8 +638,13 @@
     },
     {
       "path": "windows/NodeWindow.cs",
-      "bytes": 73902,
-      "sha256": "8a45e53be76e295eb68c3c8231d007c842c2a1162f647af98f8348a0c26caed1"
+      "bytes": 74734,
+      "sha256": "a746f78ee05a59515bd366ad28c7624e78d3be7a6a2b1d5bf6d539f9a193ebf1"
+    },
+    {
+      "path": "windows/public-settings.mjs",
+      "bytes": 1773,
+      "sha256": "388ca38208ce3c4bc662d7f168bd3184b82eb5e7c91e2195ad1b409876a44ced"
     },
     {
       "path": "windows/README.md",
@@ -658,13 +663,13 @@
     },
     {
       "path": "windows/build.ps1",
-      "bytes": 6448,
-      "sha256": "d80a27a45fcdd95dd26ca975924dfb20eccf0b9d414157458e1fd2251beb7a26"
+      "bytes": 6496,
+      "sha256": "7867990f71abf911cd0145f8ea00b3532fe414861436c0ef30517db52a296211"
     },
     {
       "path": "windows/installer.iss",
       "bytes": 1001,
-      "sha256": "d7e7222bd8abfc20c147c09755cbae4509f037c191dd41204ab592095157e256"
+      "sha256": "fb883f41cb33ad6ecbc682733807f03db8978ec153625c16d5f8f29376337708"
     },
     {
       "path": "windows/mail.mjs",
@@ -678,8 +683,8 @@
     },
     {
       "path": "windows/operator.mjs",
-      "bytes": 8293,
-      "sha256": "663d39e4eca931016b7287260ad62a55d4c5184fced9b454ad45f4a3c8621880"
+      "bytes": 8329,
+      "sha256": "7f02fba9fc3ce9e2171bebb92660179b5d3340b50986ae1055b891cd480ae61b"
     },
     {
       "path": "windows/payload.mjs",

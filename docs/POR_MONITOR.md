@@ -59,7 +59,7 @@ The planner verifies every receipt again. The ledger is evidence, not a payment.
 
 | Ledger error | Meaning |
 | --- | --- |
-| `UPLOAD_AUTHORIZATION_REQUIRED` at stage `por` | The node is running an older build where PoR is still behind upload auth. Update it to `windows-testnet.41` or the current repository. |
+| `UPLOAD_AUTHORIZATION_REQUIRED` at stage `por` | The node is running an older build where PoR is still behind upload auth. Update it to `windows-testnet.42` or the current repository. |
 | `UNKNOWN_PEER_OPERATION` | The node predates the PoR operation. Update it. |
 | `PEER_IDENTITY_CHANGED` | The pinned `nodeId` does not match the node. Check the endpoint and identity. |
 | `POR_RATE_LIMIT` | More than eight PoR requests on one connection. Wait and retry. |
