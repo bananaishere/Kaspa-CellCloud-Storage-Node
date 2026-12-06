@@ -45,7 +45,7 @@ function looksLikeNode(command) {
   if (typeof command !== 'string' || !command.trim()) return false;
   const value = command.toLowerCase();
   return value.includes('operator.mjs') || value.includes('peer\\cli.mjs') ||
-    value.includes('peer/cli.mjs') || value.includes('cellcloud-node');
+    value.includes('peer/cli.mjs');
 }
 
 async function readPid(file) {

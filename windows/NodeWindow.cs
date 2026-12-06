@@ -385,6 +385,11 @@ sealed class NodeWindow : Form {
         publicFields.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         Row(publicFields, L("Nome público", "Public name"), name);
         Row(publicFields, L("Domínio público", "Public hostname"), domain);
+        Full(publicFields, new Label {
+            Text = L("Só o domínio. Ex.: kaspanode.duckdns.org. A app acrescenta wss:// e /peer.",
+                "Hostname only. E.g. kaspanode.duckdns.org. The app adds wss:// and /peer."),
+            AutoSize = true, ForeColor = Muted, MaximumSize = new Size(780, 0), Margin = new Padding(0, 2, 0, 8)
+        });
         uploads.Text = L("Aceitar uploads da comunidade por carteira", "Accept wallet-authorized community uploads");
         uploads.ForeColor = Ink; uploads.BackColor = Surface; uploads.FlatStyle = FlatStyle.Flat;
         Full(publicFields, uploads);
@@ -841,6 +846,14 @@ sealed class NodeWindow : Form {
 
     static void Open(string target) { Process.Start(new ProcessStartInfo(target) { UseShellExecute = true }); }
     static string Quote(string value) { return "\"" + value + "\""; }
+    static string NormalizeHostname(string value) {
+        var host = (value ?? "").Trim().ToLowerInvariant();
+        var scheme = host.IndexOf("://", StringComparison.Ordinal);
+        if (scheme >= 0) host = host.Substring(scheme + 3);
+        var cut = host.IndexOfAny(new[] {'/', '?', '#'});
+        if (cut >= 0) host = host.Substring(0, cut);
+        return host.TrimEnd('.');
+    }
 
     void ShowWalkthrough() {
         using (var dialog = new Form { Text = L("Guia do operador · Testnet-10", "Operator guide · Testnet-10"),
@@ -895,7 +908,7 @@ sealed class NodeWindow : Form {
         try {
             var values = json.Deserialize<Dictionary<string, object>>(File.ReadAllText(settings));
             mode.SelectedIndex = (bool)values["isPublic"] ? 1 : 0;
-            name.Text = (string)values["name"]; domain.Text = (string)values["hostname"];
+            name.Text = (string)values["name"]; domain.Text = NormalizeHostname((string)values["hostname"]);
             folder.Text = (string)values["folder"]; quota.Value = Convert.ToDecimal(values["quotaGiB"]);
             port.Value = Convert.ToDecimal(values["port"]); uploads.Checked = (bool)values["uploads"];
             if (values.ContainsKey("mailEnabled")) mailEnabled.Checked = (bool)values["mailEnabled"];
@@ -1045,8 +1058,10 @@ sealed class NodeWindow : Form {
 
     Dictionary<string, object> NodeSettings() {
         NormalizeMailPort();
+        var hostname = NormalizeHostname(domain.Text);
+        domain.Text = hostname;
         return new Dictionary<string, object> {
-            {"isPublic", mode.SelectedIndex == 1}, {"name", name.Text.Trim()}, {"hostname", domain.Text.Trim().ToLowerInvariant()},
+            {"isPublic", mode.SelectedIndex == 1}, {"name", name.Text.Trim()}, {"hostname", hostname},
             {"folder", folder.Text.Trim()}, {"quotaGiB", (int)quota.Value}, {"port", (int)port.Value}, {"uploads", uploads.Checked},
             {"mailEnabled", mode.SelectedIndex == 1 && mailEnabled.Checked}, {"mailPort", (int)mailPort.Value}
         };

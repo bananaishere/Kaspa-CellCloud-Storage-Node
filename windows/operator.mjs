@@ -13,6 +13,7 @@ import {peerUrl} from '../protocol/wire.js';
 import {PeerClient} from '../src/peer-client.js';
 import {publicationCopies} from '../src/peer-replica-status.js';
 import {mailSettings,startMail,checkMail} from './mail.mjs';
+import {normalizeHostname,publicSettingsError} from './public-settings.mjs';
 
 const publicOrigins=[
  'https://kaspacell.cloud',
@@ -25,15 +26,19 @@ const stop=async()=>{await closeMail();process.emit('SIGTERM');};
 input.once('close',()=>{inputClosed=true;if(process.listenerCount('SIGTERM'))void stop();});
 const [command]=process.argv.slice(2);
 const options=JSON.parse((await input[Symbol.asyncIterator]().next()).value);
-const {isPublic,hostname,name,quotaGiB,port,folder,uploads}=options;
-const domain=/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
-if(isPublic&&(!domain.test(hostname)||/\.(?:local|localhost|internal|test|invalid|onion|home\.arpa)$/.test(hostname)||!name||name.length>60))throw Error('PUBLIC_NAME_AND_HOSTNAME_REQUIRED');
+const {isPublic,quotaGiB,port,folder,uploads}=options;
+const name=String(options.name??'').trim();
+const hostname=normalizeHostname(options.hostname);
+if(isPublic){
+ const publicError=publicSettingsError({name,hostname:options.hostname});
+ if(publicError)throw Error(publicError.code+': '+publicError.message);
+}
 if(!Number.isInteger(quotaGiB)||quotaGiB<1||quotaGiB>1024||!path.isAbsolute(folder))throw Error('INVALID_STORAGE_SETTINGS');
 
 const url=isPublic?`wss://${hostname}/peer`:`ws://127.0.0.1:${port}/peer`;
 const state=path.resolve(folder,isPublic?'public-testnet':'private-testnet');
 const mailPort=Number.isInteger(options.mailPort)&&options.mailPort>=1024&&options.mailPort<=65535&&options.mailPort!==port?options.mailPort:(port<65535?port+1:port-1);
-const mail=['prepare','start','diagnose','check-mail'].includes(command)?mailSettings({...options,mailPort},state):null;
+const mail=['prepare','start','diagnose','check-mail'].includes(command)?mailSettings({...options,hostname,name,mailPort},state):null;
 const configFile=path.join(state,'node.json');
 const local={...operatorTemplate(),port,quotaBytes:quotaGiB*1024**3,data:path.join(state,'storage'),logFile:path.join(state,'logs','node.log'),
  publicUrl:url,reverseProxyTls:isPublic,publicUploads:{enabled:isPublic&&uploads===true}};

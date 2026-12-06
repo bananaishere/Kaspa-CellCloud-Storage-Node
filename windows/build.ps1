@@ -24,7 +24,7 @@ foreach ($entry in 'lab','peer','protocol','scripts','src','vendor','viewer','pa
     Copy-Item -LiteralPath (Join-Path $root $entry) -Destination $app -Recurse
 }
 $helper = (New-Item -ItemType Directory (Join-Path $app 'windows')).FullName
-Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'operator.mjs'),(Join-Path $PSScriptRoot 'mail.mjs') -Destination $helper
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'operator.mjs'),(Join-Path $PSScriptRoot 'mail.mjs'),(Join-Path $PSScriptRoot 'public-settings.mjs') -Destination $helper
 
 if (!$MailKit) {
     $MailKit = Join-Path $build 'kasmail-operator-0.1.0.zip'
