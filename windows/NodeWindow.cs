@@ -195,8 +195,8 @@ sealed class NodeWindow : Form {
     readonly Button refreshPublications = new DarkButton(), removePublication = new DarkButton();
     readonly Label publicationsHint = new Label { AutoSize = true };
     readonly FlowLayoutPanel mailActions = new FlowLayoutPanel { AutoSize = true, Margin = Padding.Empty };
-    readonly Label mailHint = new Label { AutoSize = true, ForeColor = Muted, MaximumSize = new Size(780, 0), Margin = new Padding(0, 8, 0, 0) };
-    readonly Label publicHint = new Label { AutoSize = true, ForeColor = Muted, MaximumSize = new Size(820, 0) };
+    readonly Label mailHint = new Label { AutoSize = true, MaximumSize = new Size(780, 0), Margin = new Padding(0, 8, 0, 0) };
+    readonly Label publicHint = new Label { AutoSize = true, MaximumSize = new Size(820, 0) };
     readonly Button moveToTray = new DarkButton();
     readonly Label status = new Label { AutoSize = true, MaximumSize = new Size(520, 0) };
     readonly Label connectionBadge = new Label();
@@ -423,6 +423,7 @@ sealed class NodeWindow : Form {
         Full(startContent, details);
         publicHint.Text = L("Nó público: Iniciar → Verificar ligação → Abrir registo público. Mantém a issue aberta; a app descobre o nó em cerca de 2 minutos.",
             "Public node: Start → Check connection → Open public registration. Keep the issue open; the app discovers the node in about 2 minutes.");
+        publicHint.ForeColor = Muted;
         publicHint.Margin = new Padding(0, 0, 0, 8);
         Full(startContent, publicHint);
         var utilities = new FlowLayoutPanel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Margin = new Padding(0, 8, 0, 0) };
@@ -448,6 +449,7 @@ sealed class NodeWindow : Form {
         foreach (var button in new[] { checkMail, registerMail }) { StyleButton(button, false); mailActions.Controls.Add(button); }
         mailHint.Text = L("Para mudar o k@sMail, para o nó primeiro. Iniciar → Verificar k@sMail → Abrir registo de correio. O registo só abre depois da verificação passar.",
             "Stop the node to change k@sMail. Start → Check k@sMail → Open mail registration. Registration opens only after the check succeeds.");
+        mailHint.ForeColor = Muted;
         controlBody = advancedContent;
 
         TableLayoutPanel publicationsContent;
