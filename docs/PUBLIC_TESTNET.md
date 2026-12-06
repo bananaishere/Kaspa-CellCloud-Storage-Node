@@ -260,6 +260,11 @@ active `mail-storage` folder when the active folder has no mailbox for the
 current k@sMail origin. The Windows assistant does this automatically on
 startup and preserves the old folder.
 
+If **Check k@sMail** or **Open mail registration** is greyed out, stop the node,
+keep **Accept k@sMail** checked, start the node and wait for **Running**, then use
+**Check k@sMail**. **Open mail registration** is enabled only after the check
+succeeds and the app has a verified mail profile.
+
 #### Roadmap: mail delivery across independent operators
 
 The goal is for multiple Testnet-10 operators to serve the same mailboxes.

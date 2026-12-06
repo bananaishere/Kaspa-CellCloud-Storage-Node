@@ -103,8 +103,8 @@
     },
     {
       "path": "docs/PUBLIC_TESTNET.md",
-      "bytes": 24132,
-      "sha256": "29ab0a9afc6fe95bd91dde57907cbc400cd88f79e4a8c658d6bf62d0252b528e"
+      "bytes": 24425,
+      "sha256": "89b8307bf36dc8cd292af434721354a6bc40bac716b1c195f793a31b810ed99d"
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
@@ -648,8 +648,8 @@
     },
     {
       "path": "windows/README.md",
-      "bytes": 4645,
-      "sha256": "4243280c8efa43211d18a6e42dfa66b9e93fc80d00bcf01b87fc45ed4e962889"
+      "bytes": 5060,
+      "sha256": "7306d177eb678a771f828ce9cb4a947665f5b5fbcde0e3b4bad1be884979a277"
     },
     {
       "path": "windows/app.manifest",
