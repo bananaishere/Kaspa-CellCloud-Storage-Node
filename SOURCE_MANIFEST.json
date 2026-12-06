@@ -1,7 +1,7 @@
 {
   "version": 1,
   "sourceCommit": "969f5372f2488266050a94eb3a37f61e9e6008f9",
-  "releaseVersion": "0.2.0-testnet.42",
+  "releaseVersion": "0.2.0-testnet.43",
   "license": "MIT",
   "network": "testnet-10",
   "mainnetPayments": false,
@@ -39,7 +39,7 @@
     {
       "path": "README.md",
       "bytes": 9240,
-      "sha256": "233349b2c95adc0fe7b1aeb4ef1bcd5a0d0e5f84bc320177a0dc471ec4f425cf"
+      "sha256": "bc16cebb8ee65fba65dd45d94235bbe8a33bc0a0d4dbacd81e76b28d8f0e0632"
     },
     {
       "path": "SECURITY.md",
@@ -54,7 +54,7 @@
     {
       "path": "docs/AUDIT.md",
       "bytes": 2361,
-      "sha256": "00c80e5f4340800ca8d9f5c7d1f4230d8475c496a4b16e66b5a8a59bec113f0e"
+      "sha256": "9c99405a889416d67e11b7f8b021748995b2c28ac221abb0c46ae9a20f74cd93"
     },
     {
       "path": "docs/DISTRIBUTION.md",
@@ -99,12 +99,12 @@
     {
       "path": "docs/POR_MONITOR.md",
       "bytes": 2831,
-      "sha256": "eb7ecbbcb0b61000bea624c8b2e925351e66b11e9b3a2fd298d2e40ddc7b67d2"
+      "sha256": "386121c9e6c0a89a6cf98dcbcc44db7d56ab1c5a25d4247f3324396e88f8caed"
     },
     {
       "path": "docs/PUBLIC_TESTNET.md",
       "bytes": 24425,
-      "sha256": "89b8307bf36dc8cd292af434721354a6bc40bac716b1c195f793a31b810ed99d"
+      "sha256": "3dfc19f93bbc15f202294d145aa5ddd43adb9f8dae21d437ceddd46a1c67881f"
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
@@ -134,7 +134,7 @@
     {
       "path": "docs/START_HERE.pt.md",
       "bytes": 11642,
-      "sha256": "e2cb26ee582b4bac35ad6327cb50992e1c73385e792c6bd32c8b30adb2bae5ce"
+      "sha256": "9dda3c95fb09c409be88b3d5aecbf1926e80bee0936136853d6dd6048c082968"
     },
     {
       "path": "docs/UPDATES.md",
@@ -184,7 +184,7 @@
     {
       "path": "package.json",
       "bytes": 1754,
-      "sha256": "7f9b6bf295d52933142c211f6e415ff565c9c27734d69ae8491cc0468f46923b"
+      "sha256": "40f098982f45428815de5bbcd44c854b0a822edd8705e0973e9e2c8efe6668b2"
     },
     {
       "path": "payouts/README.md",
@@ -638,8 +638,8 @@
     },
     {
       "path": "windows/NodeWindow.cs",
-      "bytes": 74734,
-      "sha256": "a746f78ee05a59515bd366ad28c7624e78d3be7a6a2b1d5bf6d539f9a193ebf1"
+      "bytes": 76421,
+      "sha256": "76000948050fd41fb119a72f6e90c4b56b65ae5e0540aed17488c22ba29817b4"
     },
     {
       "path": "windows/public-settings.mjs",
@@ -669,7 +669,7 @@
     {
       "path": "windows/installer.iss",
       "bytes": 1001,
-      "sha256": "fb883f41cb33ad6ecbc682733807f03db8978ec153625c16d5f8f29376337708"
+      "sha256": "142497c62af41d91c4ab29cd0f59a0de6493f6ba7d2729d0848fdcd63876a8e6"
     },
     {
       "path": "windows/mail.mjs",

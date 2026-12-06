@@ -195,6 +195,8 @@ sealed class NodeWindow : Form {
     readonly Button refreshPublications = new DarkButton(), removePublication = new DarkButton();
     readonly Label publicationsHint = new Label { AutoSize = true };
     readonly FlowLayoutPanel mailActions = new FlowLayoutPanel { AutoSize = true, Margin = Padding.Empty };
+    readonly Label mailHint = new Label { AutoSize = true, ForeColor = Muted, MaximumSize = new Size(780, 0), Margin = new Padding(0, 8, 0, 0) };
+    readonly Label publicHint = new Label { AutoSize = true, ForeColor = Muted, MaximumSize = new Size(820, 0) };
     readonly Button moveToTray = new DarkButton();
     readonly Label status = new Label { AutoSize = true, MaximumSize = new Size(520, 0) };
     readonly Label connectionBadge = new Label();
@@ -419,6 +421,10 @@ sealed class NodeWindow : Form {
         Full(startContent, status);
         details.Height = 74;
         Full(startContent, details);
+        publicHint.Text = L("Nó público: Iniciar → Verificar ligação → Abrir registo público. Mantém a issue aberta; a app descobre o nó em cerca de 2 minutos.",
+            "Public node: Start → Check connection → Open public registration. Keep the issue open; the app discovers the node in about 2 minutes.");
+        publicHint.Margin = new Padding(0, 0, 0, 8);
+        Full(startContent, publicHint);
         var utilities = new FlowLayoutPanel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Margin = new Padding(0, 8, 0, 0) };
         var logs = new DarkButton { Text = L("Pasta do nó", "Node folder") };
         logs.Click += (s, e) => { if (Directory.Exists(folder.Text)) Open(folder.Text); };
@@ -440,6 +446,8 @@ sealed class NodeWindow : Form {
         checkMail.Text = L("Verificar k@sMail", "Check k@sMail");
         registerMail.Text = L("Abrir registo de correio", "Open mail registration");
         foreach (var button in new[] { checkMail, registerMail }) { StyleButton(button, false); mailActions.Controls.Add(button); }
+        mailHint.Text = L("Para mudar o k@sMail, para o nó primeiro. Iniciar → Verificar k@sMail → Abrir registo de correio. O registo só abre depois da verificação passar.",
+            "Stop the node to change k@sMail. Start → Check k@sMail → Open mail registration. Registration opens only after the check succeeds.");
         controlBody = advancedContent;
 
         TableLayoutPanel publicationsContent;
@@ -964,9 +972,10 @@ sealed class NodeWindow : Form {
 
     void SyncMailActions() {
         bool show = mode.SelectedIndex == 1 && mailEnabled.Checked;
-        if (show && mailActions.Parent == null) { Full(controlBody, mailActions); FitBody(controlBody); }
+        if (show && mailActions.Parent == null) { Full(controlBody, mailActions); Full(controlBody, mailHint); FitBody(controlBody); }
         if (!show && mailActions.Parent != null) {
             controlBody.Controls.Remove(mailActions);
+            controlBody.Controls.Remove(mailHint);
             controlBody.PerformLayout();
             var card = controlBody.Parent;
             if (card != null) {
@@ -987,6 +996,7 @@ sealed class NodeWindow : Form {
             choice.FlatAppearance.MouseOverBackColor = on ? palette.TealHover : palette.ButtonHover;
         }
         if (publicFields != null) publicFields.Visible = isPublic;
+        if (publicHint != null) publicHint.Visible = isPublic;
     }
 
     void RefreshButtons() {
@@ -1079,7 +1089,7 @@ sealed class NodeWindow : Form {
         node = child;
         child.OutputDataReceived += (s,e) => {
             if (e.Data != null && e.Data.Contains("\"event\":\"listening\"")) PostNodeEvent(() => {
-                if (node == child && !working) status.Text = L("Nó a funcionar neste computador.", "Node running on this computer.");
+                if (node == child && !working) status.Text = L("Nó a funcionar localmente. Próximo passo: Verificar ligação.", "Node running locally. Next: Check connection.");
             });
         };
         child.ErrorDataReceived += (s,e) => {
@@ -1148,7 +1158,7 @@ sealed class NodeWindow : Form {
         if (mode.SelectedIndex == 0) {
             status.Text = L("Nó privado ligado e identidade verificada. Usa este endereço na app local.", "Private node connected and identity verified. Use this address in the local app.");
         } else if ((bool)report["publicReachable"]) {
-            status.Text = L("WSS verificado deste computador. Confirma também noutra rede antes de registar.", "WSS verified from this computer. Check from another network before registering.");
+            status.Text = L("WSS público verificado. Próximo passo: Abrir registo público e manter a issue aberta.", "Public WSS verified. Next: Open public registration and keep the issue open.");
             publicProfile = json.Serialize(profile);
         } else {
             status.Text = L("Nó ligado neste PC. WSS ainda inacessível daqui. Confirma DNS, certificado, portas e router.", "Node running on this PC. WSS is not yet reachable from here. Check DNS, certificate, ports and router.");
@@ -1161,6 +1171,8 @@ sealed class NodeWindow : Form {
         var title = "[Testnet node] " + name.Text.Trim();
         var body = "CellCloud Testnet-10 node candidate\n\nPublic profile\n\n```json\n" + publicProfile + "\n```\n";
         Open(Repository + "/issues/new?title=" + Uri.EscapeDataString(title) + "&body=" + Uri.EscapeDataString(body));
+        status.Text = L("Página de registo aberta. Submete a issue e mantém-na aberta; a app descobre o nó em cerca de 2 minutos.",
+            "Registration page opened. Submit the issue and keep it open; the app discovers the node in about 2 minutes.");
     }
 
     async Task CheckMailNode() {
@@ -1169,7 +1181,7 @@ sealed class NodeWindow : Form {
         if ((bool)result["publicReachable"]) {
             var profile = (Dictionary<string, object>)result["profile"];
             mailProfile = json.Serialize(profile);
-            status.Text = L("Correio HTTPS verificado. Podes abrir o registo de correio no GitHub.", "Mail HTTPS verified. You can open the mail registration on GitHub.");
+            status.Text = L("Correio HTTPS verificado. Próximo passo: Abrir registo de correio e manter a issue aberta.", "Mail HTTPS verified. Next: Open mail registration and keep the issue open.");
             details.Text = (string)profile["url"] + Environment.NewLine + "Mail ID: " + (string)profile["id"];
         } else {
             status.Text = (bool)result["localReady"] ?
@@ -1183,6 +1195,8 @@ sealed class NodeWindow : Form {
         var title = "[Testnet mail] " + name.Text.Trim();
         var body = "k@sMail Testnet-10 public profile\n\n```json\n" + mailProfile + "\n```\n";
         Open(Repository + "/issues/new?title=" + Uri.EscapeDataString(title) + "&body=" + Uri.EscapeDataString(body));
+        status.Text = L("Página de registo de correio aberta. Submete a issue e mantém-na aberta.",
+            "Mail registration page opened. Submit the issue and keep it open.");
     }
 
     sealed class PublicationItem {

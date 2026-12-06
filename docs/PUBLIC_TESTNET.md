@@ -305,7 +305,7 @@ In the public node JSON, add `https://kaspacell.cloud` to `origins` and
 The viewer template grants read-only access to published sites. Keep any previous
 origins you still use. The WSS endpoint, node ID, storage directory and GitHub
 registration stay the same. With the Windows installer, stop and exit the old
-app, install `windows-testnet.42`, then start the public node with the same storage
+app, install `windows-testnet.43`, then start the public node with the same storage
 folder.
 
 ## Em português
